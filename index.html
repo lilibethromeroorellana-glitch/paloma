@@ -1,0 +1,3340 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="canopy">
+  <title>¡No más migajas! • EcoAcción — Colegio Benigno Malo</title>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..600&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1 & 2. Canopy + Paleta Pastel Editorial Kawaii solicitada (#FAF7F0 crema, salvia, rosa suave, celeste y mostaza) */
+      --background: #FAF7F0;
+      --surface-container-low: #F2ECE0;
+      --surface-container: #E9E1D2;
+      --surface-container-high: #DFD5C3;
+      --surface-white: #FFFDF8;
+
+      /* Tinta */
+      --on-surface: #28302A;
+      --on-surface-variant: #4B564D;
+
+      /* Líneas */
+      --outline: #6E766E;
+      --outline-variant: #CFC8B8;
+
+      /* Salvia (Primario) */
+      --primary: #376B4E;
+      --on-primary: #FFFFFF;
+      --primary-container: #D8EDE0;
+      --on-primary-container: #1B442E;
+
+      /* Secundario & Pasteles Editorial Kawaii */
+      --secondary: #58635A;
+      --tertiary: #8B5D19;
+      --tertiary-container: #F7E4B4;
+      --on-tertiary-container: #5C3B07;
+
+      --pastel-pink: #FBE4E9;
+      --on-pastel-pink: #7B2841;
+      --pastel-pink-border: #EAC2CC;
+
+      --pastel-sky: #DFF0FA;
+      --on-pastel-sky: #1B5270;
+      --pastel-sky-border: #B9DCEB;
+
+      --pastel-mustard: #FBF0C9;
+      --on-pastel-mustard: #6B490A;
+      --pastel-mustard-border: #E8D293;
+
+      --pastel-sage: #E2F1E6;
+      --on-pastel-sage: #1E4932;
+      --pastel-sage-border: #BBDAC4;
+
+      --error: #B33432;
+      --on-error: #FFFFFF;
+
+      /* Series de datos */
+      --data-1: #376B4E;
+      --data-2: #D47A92;
+      --data-3: #4D8FB3;
+      --data-4: #C7922E;
+      --data-context: #B5B0A3;
+
+      /* Tipografía */
+      --font-headline: 'Literata', Georgia, serif;
+      --font-body: 'Nunito Sans', system-ui, sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      /* Forma */
+      --rounded: 0.75rem;
+      --rounded-lg: 1.25rem;
+      --rounded-full: 9999px;
+
+      /* Efectos */
+      --shadow-soft: 0 6px 24px rgb(40 48 42 / 0.06);
+      --shadow-soft-hover: 0 10px 30px rgb(40 48 42 / 0.10);
+      --border-soft: 1px solid rgb(207 200 184 / 0.75);
+      --focus-glow: 0 0 0 3px rgb(55 107 78 / 0.25);
+
+      /* 3. Tokens compartidos */
+      --positive: #2E6F4E;
+      --warning: #9C6214;
+      --focus: #376B4E;
+
+      /* Escala tipográfica (Narrative) */
+      --display-size: clamp(2.4rem, 1.5rem + 3.4vw, 4.1rem);
+      --headline-size: clamp(1.75rem, 1.25rem + 1.8vw, 2.45rem);
+      --subhead-size: clamp(1.2rem, 1.05rem + 0.55vw, 1.45rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Espaciado (base 4pt) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Movimiento */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 140ms;
+      --dur-short: 240ms;
+      --dur-long: 480ms;
+    }
+
+    /* Reset obligatorio */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    html, body { overflow-x: clip; margin: 0; padding: 0; }
+    header { position: static !important; }
+
+    body {
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Barra de navegación fija superior */
+    .top-nav-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background-color: color-mix(in srgb, var(--background) 92%, var(--surface-white));
+      backdrop-filter: blur(10px);
+      border-bottom: var(--border-soft);
+    }
+
+    .top-nav {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: var(--space-sm) var(--space-lg);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+    }
+
+    .brand-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      text-decoration: none;
+      color: var(--on-surface);
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.05rem;
+      min-height: 44px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+      flex-wrap: wrap;
+    }
+
+    .nav-link {
+      text-decoration: none;
+      color: var(--on-surface-variant);
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: var(--space-xs) var(--space-md);
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      border-radius: var(--rounded-full);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .nav-link:hover {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .lang-switch {
+      display: inline-flex;
+      align-items: center;
+      background-color: var(--surface-container);
+      padding: var(--space-xs);
+      border-radius: var(--rounded-full);
+      gap: var(--space-xs);
+    }
+
+    .lang-btn {
+      border: 0;
+      background: transparent;
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      padding: var(--space-xs) var(--space-md);
+      min-height: 36px;
+      min-width: 44px;
+      border-radius: var(--rounded-full);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .lang-btn.is-active {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    /* Contenedor principal */
+    .page-grid {
+      display: grid;
+      gap: var(--space-2xl);
+      padding: var(--space-lg);
+      max-width: 1200px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Hero Editorial Kawaii */
+    .hero-panel {
+      background: linear-gradient(145deg, var(--surface-white) 0%, var(--pastel-sage) 55%, var(--pastel-mustard) 100%);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-2xl) var(--space-xl);
+      box-shadow: var(--shadow-soft);
+      border: 1px solid var(--pastel-sage-border);
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.9fr);
+      gap: var(--space-xl);
+      align-items: center;
+      position: relative;
+    }
+
+    .kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--tertiary);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+
+    .hero-title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 700;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      margin: 0 0 var(--space-md) 0;
+      color: var(--on-surface);
+    }
+
+    .hero-title em {
+      font-style: italic;
+      color: var(--primary);
+    }
+
+    .hero-slogan {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-style: italic;
+      color: var(--on-pastel-pink);
+      background-color: var(--pastel-pink);
+      border: 1px solid var(--pastel-pink-border);
+      display: inline-block;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      margin-bottom: var(--space-md);
+    }
+
+    .hero-copy {
+      max-width: 60ch;
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-lg) 0;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: center;
+    }
+
+    .sticker-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-lg);
+    }
+
+    .eco-sticker {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      border: 2px dashed transparent;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .eco-sticker.is-sage {
+      background-color: var(--pastel-sage);
+      color: var(--on-pastel-sage);
+      border-color: var(--pastel-sage-border);
+    }
+    .eco-sticker.is-pink {
+      background-color: var(--pastel-pink);
+      color: var(--on-pastel-pink);
+      border-color: var(--pastel-pink-border);
+    }
+    .eco-sticker.is-sky {
+      background-color: var(--pastel-sky);
+      color: var(--on-pastel-sky);
+      border-color: var(--pastel-sky-border);
+    }
+    .eco-sticker.is-mustard {
+      background-color: var(--pastel-mustard);
+      color: var(--on-pastel-mustard);
+      border-color: var(--pastel-mustard-border);
+    }
+
+    /* Escena de Palomita Mascota Animada */
+    .mascot-stage {
+      background-color: var(--surface-white);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      border: 2px solid var(--pastel-sage-border);
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: var(--space-sm);
+    }
+
+    .pigeon-bob {
+      animation: pigeonBob 3.2s var(--ease-in-out) infinite;
+      transform-origin: center bottom;
+    }
+
+    .pigeon-wing {
+      animation: pigeonWing 2.4s var(--ease-in-out) infinite;
+      transform-origin: 55% 58%;
+    }
+
+    .pigeon-leaf-float {
+      animation: leafFloat 2.8s var(--ease-in-out) infinite;
+    }
+
+    @keyframes pigeonBob {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+    @keyframes pigeonWing {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(-6deg); }
+    }
+    @keyframes leafFloat {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-5px) rotate(5deg); }
+    }
+
+    .mascot-caption {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* Tira almanaque de estado del proyecto (Canopy phenology strip) */
+    .project-strip {
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+    }
+
+    .strip-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--secondary);
+    }
+
+    .strip-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    .strip-cell {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--space-xs);
+      background-color: var(--surface-container-high);
+      color: var(--on-surface-variant);
+    }
+
+    .strip-cell.is-prep {
+      background-color: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      font-weight: 600;
+    }
+
+    .strip-cell.is-peak {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      font-weight: 600;
+    }
+
+    /* Botones */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      border: 0;
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-lg);
+      min-height: 44px;
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .btn:active { transform: scale(0.98); }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-soft);
+    }
+    .btn-primary:hover {
+      background-color: var(--on-primary-container);
+      box-shadow: var(--shadow-soft-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .btn-secondary:hover {
+      background-color: var(--surface-container-high);
+    }
+
+    .btn-pink {
+      background-color: var(--pastel-pink);
+      color: var(--on-pastel-pink);
+      border: 1px solid var(--pastel-pink-border);
+    }
+    .btn-pink:hover {
+      background-color: var(--pastel-pink-border);
+    }
+
+    /* Secciones y encabezados */
+    .section-block {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+      scroll-margin-top: 84px;
+    }
+
+    .section-head {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      border-bottom: 2px solid var(--outline-variant);
+      padding-bottom: var(--space-md);
+    }
+
+    .section-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      line-height: 1.15;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .section-lede {
+      max-width: 68ch;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* Tarjetas Canopy y Pasteles */
+    .card {
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      border: 0;
+    }
+
+    .card.is-interactive {
+      box-shadow: var(--shadow-soft);
+      transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+
+    .card.is-leaf-highlight {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .card.is-pastel-pink {
+      background-color: var(--pastel-pink);
+      color: var(--on-pastel-pink);
+      border: 1px solid var(--pastel-pink-border);
+    }
+
+    .card.is-pastel-sky {
+      background-color: var(--pastel-sky);
+      color: var(--on-pastel-sky);
+      border: 1px solid var(--pastel-sky-border);
+    }
+
+    .card.is-pastel-mustard {
+      background-color: var(--pastel-mustard);
+      color: var(--on-pastel-mustard);
+      border: 1px solid var(--pastel-mustard-border);
+    }
+
+    .card.is-pastel-sage {
+      background-color: var(--pastel-sage);
+      color: var(--on-pastel-sage);
+      border: 1px solid var(--pastel-sage-border);
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .two-col-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    /* Minijuegos */
+    .game-shell {
+      background-color: var(--surface-white);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-soft);
+      border: var(--border-soft);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .game-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      background-color: var(--surface-container-low);
+      padding: var(--space-xs);
+      border-radius: var(--rounded);
+    }
+
+    .game-tab-btn {
+      flex: 1 1 220px;
+      border: 0;
+      background: transparent;
+      color: var(--on-surface-variant);
+      font-weight: 700;
+      font-size: 0.95rem;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: calc(var(--rounded) - 2px);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .game-tab-btn.is-active {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .hud-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      background-color: var(--surface-container-low);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+    }
+
+    .hud-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: center;
+    }
+
+    .hud-stat {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface);
+      background-color: var(--surface-white);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--space-xs);
+      border: var(--border-soft);
+    }
+
+    .canvas-stage {
+      position: relative;
+      width: 100%;
+      min-height: 360px;
+      background-color: var(--background);
+      border-radius: var(--rounded);
+      border: 2px solid var(--outline-variant);
+      overflow: hidden;
+    }
+
+    .game-canvas {
+      display: block;
+      width: 100%;
+      height: 360px;
+      touch-action: manipulation;
+    }
+
+    .game-controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .touch-pad {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .eco-fact-banner {
+      background-color: var(--pastel-sky);
+      color: var(--on-pastel-sky);
+      border: 1px solid var(--pastel-sky-border);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.92rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    /* Muro de Memes */
+    .meme-card {
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+      box-shadow: var(--shadow-soft);
+      transition: transform var(--dur-short) var(--ease-out);
+    }
+    .meme-card:hover {
+      transform: translateY(-3px);
+    }
+
+    .meme-quote {
+      font-family: var(--font-headline);
+      font-size: 1.15rem;
+      font-weight: 600;
+      line-height: 1.35;
+      margin: 0;
+    }
+
+    .meme-sub {
+      font-size: 0.92rem;
+      opacity: 0.92;
+      margin: 0;
+      font-weight: 600;
+    }
+
+    .meme-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-top: var(--space-sm);
+      border-top: 1px solid rgb(40 48 42 / 0.12);
+    }
+
+    .copy-btn {
+      border: 0;
+      background-color: var(--surface-white);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      padding: var(--space-xs) var(--space-md);
+      min-height: 44px;
+      border-radius: var(--rounded-full);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      box-shadow: var(--shadow-soft);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .copy-btn:hover {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .copy-btn.is-copied {
+      background-color: var(--positive);
+      color: var(--on-primary);
+    }
+
+    /* Matemáticas */
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .kpi-card {
+      background-color: var(--surface-white);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      border: var(--border-soft);
+    }
+
+    .kpi-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--secondary);
+      margin-bottom: var(--space-xs);
+      display: block;
+    }
+
+    .kpi-value {
+      font-family: var(--font-headline);
+      font-size: 1.75rem;
+      font-weight: 700;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+    }
+
+    .chart-box {
+      position: relative;
+      width: 100%;
+      min-height: 300px;
+      height: 300px;
+    }
+
+    .math-proof {
+      background-color: var(--surface-white);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      border-left: 4px solid var(--primary);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .math-eq {
+      font-family: var(--font-label);
+      font-size: 1rem;
+      font-weight: 600;
+      background-color: var(--surface-container-low);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--space-xs);
+      color: var(--on-surface);
+      overflow-x: auto;
+    }
+
+    .math-steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+
+    .math-branch {
+      background-color: var(--background);
+      border: var(--border-soft);
+      border-radius: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      font-family: var(--font-label);
+      font-size: 0.85rem;
+    }
+
+    .math-branch.is-discarded {
+      background-color: var(--pastel-pink);
+      color: var(--on-pastel-pink);
+      border-color: var(--pastel-pink-border);
+    }
+
+    /* Física MRU Calculadora */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+      align-items: end;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+
+    .input-pair {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 92px;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    .input-number, .input-select {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline);
+      background-color: var(--surface-white);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    .input-range {
+      width: 100%;
+      accent-color: var(--primary);
+      min-height: 44px;
+      cursor: pointer;
+    }
+
+    .mru-track-wrap {
+      background-color: var(--surface-white);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      border: var(--border-soft);
+    }
+
+    /* Línea de tiempo interactiva (Historia) */
+    .timeline-shell {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.3fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .timeline-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      max-height: 440px;
+      overflow-y: auto;
+      padding-right: var(--space-xs);
+    }
+
+    .timeline-btn {
+      width: 100%;
+      text-align: left;
+      border: 1px solid var(--outline-variant);
+      background-color: var(--surface-white);
+      color: var(--on-surface);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+
+    .timeline-btn:hover {
+      background-color: var(--surface-container-low);
+    }
+
+    .timeline-btn.is-active {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .timeline-year {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .timeline-detail {
+      background-color: var(--surface-white);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      border: var(--border-soft);
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    /* Tabla Química */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      background-color: var(--surface-white);
+      border-radius: var(--rounded);
+      border: var(--border-soft);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.92rem;
+    }
+
+    th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 2px solid var(--outline-variant);
+    }
+
+    td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--border-soft);
+      vertical-align: top;
+    }
+
+    tr:last-child td { border-bottom: 0; }
+
+    .badge-no {
+      display: inline-block;
+      background-color: var(--pastel-pink);
+      color: var(--on-pastel-pink);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: var(--rounded-full);
+    }
+
+    .badge-yes {
+      display: inline-block;
+      background-color: var(--pastel-sage);
+      color: var(--on-pastel-sage);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: var(--rounded-full);
+    }
+
+    /* Ciudadanía Checklist */
+    .pledge-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+
+    .pledge-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      background-color: var(--surface-white);
+      border: var(--border-soft);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      cursor: pointer;
+      min-height: 44px;
+    }
+
+    .pledge-item input {
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      accent-color: var(--primary);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    /* Sección Inglés destacada */
+    .english-spotlight {
+      background: linear-gradient(135deg, var(--pastel-sky) 0%, var(--pastel-sage) 100%);
+      border: 2px solid var(--pastel-sky-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .english-quote {
+      font-family: var(--font-headline);
+      font-size: clamp(1.25rem, 1rem + 1vw, 1.65rem);
+      line-height: 1.45;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    /* Fuentes y Pie */
+    .sources-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-md);
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .source-card {
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+    }
+
+    .site-footer {
+      max-width: 1200px;
+      margin: var(--space-xl) auto 0 auto;
+      padding: var(--space-xl) var(--space-lg) var(--space-2xl) var(--space-lg);
+      border-top: 2px solid var(--outline-variant);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    /* Animaciones de entrada */
+    .reveal-on-scroll {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal-on-scroll.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 860px) {
+      .hero-panel, .two-col-grid, .timeline-shell {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        grid-template-columns: 1fr;
+        padding: var(--space-md);
+        gap: var(--space-xl);
+      }
+      .hero-panel {
+        padding: var(--space-lg);
+      }
+      .nav-links {
+        display: none;
+      }
+      .canvas-stage {
+        min-height: 310px;
+      }
+      .game-canvas {
+        height: 310px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Barra de navegación fija superior con idioma -->
+  <nav class="top-nav-wrap" aria-label="Navegación principal">
+    <div class="top-nav">
+      <a href="#inicio" class="brand-pill">
+        <svg width="28" height="28" viewBox="0 0 64 64" aria-hidden="true">
+          <circle cx="32" cy="32" r="30" fill="#D8EDE0" stroke="#376B4E" stroke-width="3"/>
+          <ellipse cx="32" cy="38" rx="14" ry="11" fill="#FFFDF8" stroke="#28302A" stroke-width="2.5"/>
+          <circle cx="36" cy="24" r="9" fill="#FFFDF8" stroke="#28302A" stroke-width="2.5"/>
+          <path d="M27 30 Q36 34 45 29 L43 35 Q35 38 28 34 Z" fill="#376B4E"/>
+          <polygon points="44,23 51,25 44,27" fill="#C7922E"/>
+          <circle cx="39" cy="22" r="1.8" fill="#28302A"/>
+        </svg>
+        <span data-es="¡No más migajas!" data-en="No More Crumbs!">¡No más migajas!</span>
+      </a>
+
+      <div class="nav-links">
+        <a href="#minijuegos" class="nav-link" data-es="Minijuegos" data-en="Mini-games">Minijuegos</a>
+        <a href="#memes" class="nav-link" data-es="Muro de Memes" data-en="Meme Wall">Muro de Memes</a>
+        <a href="#matematicas" class="nav-link" data-es="Matemáticas" data-en="Math">Matemáticas</a>
+        <a href="#fisica" class="nav-link" data-es="Física" data-en="Physics">Física</a>
+        <a href="#materias" class="nav-link" data-es="Materias" data-en="Subjects">Materias</a>
+        <a href="#ciudadania" class="nav-link" data-es="Ciudadanía" data-en="Citizenship">Ciudadanía</a>
+        <a href="#ingles" class="nav-link" data-es="Inglés" data-en="English">Inglés</a>
+        <a href="#fuentes" class="nav-link" data-es="Fuentes" data-en="Sources">Fuentes</a>
+      </div>
+
+      <div class="lang-switch" role="group" aria-label="Selector de idioma">
+        <button type="button" id="btn-lang-es" class="lang-btn is-active" onclick="setLanguage('es')">ES</button>
+        <button type="button" id="btn-lang-en" class="lang-btn" onclick="setLanguage('en')">EN</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="page-grid" id="inicio">
+
+    <!-- HERO EDITORIAL KAWAII (header estático por diseño base) -->
+    <header class="hero-panel">
+      <div>
+        <div class="kicker">
+          <i data-lucide="sprout" width="16" height="16" aria-hidden="true"></i>
+          <span data-es="Colegio de Bachillerato «Benigno Malo» • 1.º BGU «C» • Grupo 5 • Cuenca" data-en="«Benigno Malo» High School • 1st BGU «C» • Group 5 • Cuenca">Colegio de Bachillerato «Benigno Malo» • 1.º BGU «C» • Grupo 5 • Cuenca</span>
+        </div>
+
+        <h1 class="hero-title" data-es="¡No más migajas! Campaña <em>EcoAcción</em>" data-en="No More Crumbs! <em>EcoAction</em> Campaign">
+          ¡No más migajas! Campaña <em>EcoAcción</em>
+        </h1>
+
+        <div class="hero-slogan" data-es="«Un mundo sin migajas es mejor»" data-en="«A world without crumbs is better»">
+          «Un mundo sin migajas es mejor»
+        </div>
+
+        <p class="hero-copy" data-es="Pequeñas acciones transforman nuestra comunidad educativa. Desde la cancha azul y los pasillos del Benigno Malo hasta toda Cuenca, integramos ciencia, matemáticas, cinemática y conciencia ciudadana para cuidar a nuestras aves y reducir los plásticos de un solo uso." data-en="Small actions transform our school community. From the blue court and hallways of Benigno Malo across Cuenca, we unite science, math, kinematics, and civic duty to protect our birds and cut single-use plastics.">
+          Pequeñas acciones transforman nuestra comunidad educativa. Desde la cancha azul y los pasillos del Benigno Malo hasta toda Cuenca, integramos ciencia, matemáticas, cinemática y conciencia ciudadana para cuidar a nuestras aves y reducir los plásticos de un solo uso.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#minijuegos" class="btn btn-primary">
+            <i data-lucide="gamepad-2" width="18" height="18" aria-hidden="true"></i>
+            <span data-es="Jugar ahora" data-en="Play now">Jugar ahora</span>
+          </a>
+          <a href="#matematicas" class="btn btn-secondary">
+            <i data-lucide="bar-chart-3" width="18" height="18" aria-hidden="true"></i>
+            <span data-es="Explorar datos del colegio" data-en="Explore school data">Explorar datos del colegio</span>
+          </a>
+        </div>
+
+        <div class="sticker-row" aria-label="Stickers ecológicos de la campaña">
+          <span class="eco-sticker is-sage">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
+            <span data-es="3R: Reduce, Reutiliza, Recicla" data-en="3R: Reduce, Reuse, Recycle">3R: Reduce, Reutiliza, Recicla</span>
+          </span>
+          <span class="eco-sticker is-pink">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg>
+            <span data-es="Cero plásticos en la cancha" data-en="Zero plastics on the court">Cero plásticos en la cancha</span>
+          </span>
+          <span class="eco-sticker is-sky">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            <span data-es="15.775 kg recolectados en 3 días" data-en="15.775 kg collected in 3 days">15.775 kg recolectados en 3 días</span>
+          </span>
+          <span class="eco-sticker is-mustard">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 3l2.6 5.3L20 9.1l-4 3.9.9 5.5-4.9-2.6-4.9 2.6.9-5.5-4-3.9 5.4-.8z"/></svg>
+            <span data-es="Patrullas Verdes 1.º C" data-en="Green Patrols 1st C">Patrullas Verdes 1.º C</span>
+          </span>
+        </div>
+      </div>
+
+      <!-- Ilustración SVG Animada de Palomita con Pañuelo Verde -->
+      <div class="mascot-stage">
+        <svg viewBox="0 0 280 240" width="260" height="220" role="img" aria-label="Palomita mascota de EcoAcción con pañuelo verde y eco-hoja">
+          <!-- Fondo pastel suave con nubes y hojas -->
+          <circle cx="140" cy="122" r="92" fill="#DFF0FA" opacity="0.7"/>
+          <circle cx="88" cy="76" r="24" fill="#FBE4E9" opacity="0.85"/>
+          <circle cx="204" cy="156" r="28" fill="#FBF0C9" opacity="0.85"/>
+
+          <!-- Hoja flotante -->
+          <g class="pigeon-leaf-float">
+            <path d="M214 54 C236 52, 242 74, 224 84 C208 92, 198 76, 214 54 Z" fill="#376B4E" stroke="#1B442E" stroke-width="2"/>
+            <path d="M214 82 L226 64" stroke="#D8EDE0" stroke-width="2" stroke-linecap="round"/>
+          </g>
+
+          <!-- Sombra suave en el suelo -->
+          <ellipse cx="136" cy="204" rx="56" ry="10" fill="#DFD5C3"/>
+
+          <!-- Palomita animada -->
+          <g class="pigeon-bob">
+            <!-- Patitas -->
+            <path d="M122 182 L120 198 M120 198 L112 201 M120 198 L124 202" stroke="#C7922E" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M148 182 L148 198 M148 198 L142 202 M148 198 L156 201" stroke="#C7922E" stroke-width="3.5" stroke-linecap="round"/>
+
+            <!-- Cola -->
+            <path d="M88 152 L54 142 L62 162 L52 170 L92 168 Z" fill="#DCEEE2" stroke="#28302A" stroke-width="2.5" stroke-linejoin="round"/>
+
+            <!-- Cuerpo redondo kawaii -->
+            <ellipse cx="132" cy="148" rx="48" ry="38" fill="#FFFDF8" stroke="#28302A" stroke-width="3"/>
+
+            <!-- Cabeza -->
+            <circle cx="156" cy="100" r="30" fill="#FFFDF8" stroke="#28302A" stroke-width="3"/>
+
+            <!-- Mejilla rosada pastel -->
+            <ellipse cx="164" cy="109" rx="7" ry="4.5" fill="#F2A9BC"/>
+
+            <!-- Ojito expresivo con brillo -->
+            <circle cx="168" cy="94" r="5.5" fill="#28302A"/>
+            <circle cx="170" cy="92" r="2" fill="#FFFFFF"/>
+
+            <!-- Piquito sosteniendo una hojita -->
+            <polygon points="184,96 200,101 184,107" fill="#D99B26" stroke="#28302A" stroke-width="2" stroke-linejoin="round"/>
+
+            <!-- Pañuelo verde alrededor del cuello -->
+            <path d="M126 118 Q154 134 182 117 L176 135 Q152 146 130 132 Z" fill="#376B4E" stroke="#1B442E" stroke-width="2.5" stroke-linejoin="round"/>
+            <path d="M134 128 L118 144 L132 148 L142 133 Z" fill="#2C5840" stroke="#1B442E" stroke-width="2" stroke-linejoin="round"/>
+            <circle cx="152" cy="129" r="3.5" fill="#D8EDE0"/>
+
+            <!-- Alita animada -->
+            <g class="pigeon-wing">
+              <path d="M98 138 C114 126, 146 132, 148 154 C149 170, 118 176, 98 164 C90 158, 90 144, 98 138 Z" fill="#E9E1D2" stroke="#28302A" stroke-width="2.5"/>
+              <path d="M108 150 Q124 148 135 156" stroke="#6E766E" stroke-width="2" stroke-linecap="round" fill="none"/>
+            </g>
+          </g>
+
+          <!-- Corazoncito sticker -->
+          <path d="M68 98 C68 92, 78 90, 81 97 C84 90, 94 92, 94 98 C94 106, 81 114, 81 114 C81 114, 68 106, 68 98 Z" fill="#F2A9BC" stroke="#7B2841" stroke-width="1.8"/>
+        </svg>
+        <p class="mascot-caption" data-es="Pichón EcoGuardián — Pañuelo Verde de 1.º BGU «C»" data-en="EcoGuardian Pigeon — Green Bandana of 1st BGU «C»">
+          Pichón EcoGuardián — Pañuelo Verde de 1.º BGU «C»
+        </p>
+      </div>
+    </header>
+
+    <!-- TIRA DE EQUIPO Y CICLO DEL PROYECTO -->
+    <div class="project-strip" aria-label="Ficha del equipo e hitos del proyecto">
+      <span class="strip-label" data-es="Grupo 5 • Integrantes: Erick Quito, Mathias Quito, Gabriel Ramón, Monserrath Quezada, Erika Romero" data-en="Group 5 • Team: Erick Quito, Mathias Quito, Gabriel Ramón, Monserrath Quezada, Erika Romero">
+        Grupo 5 • Integrantes: Erick Quito, Mathias Quito, Gabriel Ramón, Monserrath Quezada, Erika Romero
+      </span>
+      <div class="strip-pills">
+        <span class="strip-cell is-prep" data-es="S1: Diagnóstico" data-en="W1: Diagnosis">S1: Diagnóstico</span>
+        <span class="strip-cell is-prep" data-es="S1: Cancha Azul" data-en="W1: Blue Court">S1: Cancha Azul</span>
+        <span class="strip-cell is-peak" data-es="S2: MRU + 3R" data-en="W2: MRU + 3R">S2: MRU + 3R</span>
+        <span class="strip-cell is-peak" data-es="S2: Campaña" data-en="W2: Campaign">S2: Campaña</span>
+      </div>
+    </div>
+
+    <!-- 1. MINIJUEGOS INTERACTIVOS -->
+    <section class="section-block reveal-on-scroll" id="minijuegos">
+      <div class="section-head">
+        <span class="kicker" data-es="01 • Zona de Juegos Ecológicos" data-en="01 • Eco Gaming Zone">01 • Zona de Juegos Ecológicos</span>
+        <h2 class="section-title" data-es="Aprende jugando: protege a las palomitas de los plásticos" data-en="Learn by playing: protect pigeons from plastic waste">Aprende jugando: protege a las palomitas de los plásticos</h2>
+        <p class="section-lede" data-es="Elige entre dos minijuegos interactivos. Defiende el patio lanzando eco-hojas o salta sobre botellas y fundas plásticas para recolectar puntos de reciclaje y romper tu récord." data-en="Choose between two interactive mini-games. Defend the schoolyard by launching eco-leaves or jump over plastic bottles and bags to collect recycling points and beat your high score.">
+          Elige entre dos minijuegos interactivos. Defiende el patio lanzando eco-hojas o salta sobre botellas y fundas plásticas para recolectar puntos de reciclaje y romper tu récord.
+        </p>
+      </div>
+
+      <div class="game-shell">
+        <div class="game-tabs" role="tablist" aria-label="Selector de minijuegos">
+          <button type="button" role="tab" id="tab-battle" class="game-tab-btn is-active" aria-selected="true" onclick="selectGame('battle')">
+            <i data-lucide="leaf" width="18" height="18" aria-hidden="true"></i>
+            <span data-es="Atrapa la Paloma / Batalla de Palomas" data-en="Catch the Pigeon / Pigeon Battle">Atrapa la Paloma / Batalla de Palomas</span>
+          </button>
+          <button type="button" role="tab" id="tab-flight" class="game-tab-btn" aria-selected="false" onclick="selectGame('flight')">
+            <i data-lucide="feather" width="18" height="18" aria-hidden="true"></i>
+            <span data-es="Vuelo Eco-Paloma (Salto y Doble Salto)" data-en="Eco-Pigeon Flight (Jump & Double Jump)">Vuelo Eco-Paloma (Salto y Doble Salto)</span>
+          </button>
+        </div>
+
+        <div class="hud-bar">
+          <div class="hud-stats">
+            <span class="hud-stat" id="hud-score">Puntos: 0</span>
+            <span class="hud-stat" id="hud-level">Nivel: 1</span>
+            <span class="hud-stat" id="hud-lives">Vidas: 3</span>
+            <span class="hud-stat" id="hud-timer">Tiempo: 60s</span>
+            <span class="hud-stat" id="hud-record">Récord: 0</span>
+          </div>
+          <div class="touch-pad">
+            <button type="button" class="btn btn-primary" id="btn-game-start" onclick="startCurrentGame()">
+              <i data-lucide="play" width="16" height="16" aria-hidden="true"></i>
+              <span data-es="Iniciar" data-en="Start">Iniciar</span>
+            </button>
+            <button type="button" class="btn btn-secondary" id="btn-game-reset" onclick="resetCurrentGame()">
+              <i data-lucide="rotate-ccw" width="16" height="16" aria-hidden="true"></i>
+              <span data-es="Reiniciar" data-en="Reset">Reiniciar</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="canvas-stage">
+          <canvas id="game-canvas" class="game-canvas" aria-label="Área de juego interactiva"></canvas>
+        </div>
+
+        <div class="game-controls-row">
+          <div class="touch-pad" id="controls-battle">
+            <button type="button" class="btn btn-secondary" onmousedown="setMoveDir(-1)" onmouseup="setMoveDir(0)" ontouchstart="setMoveDir(-1)" ontouchend="setMoveDir(0)" onclick="nudgePigeon(-28)">
+              <i data-lucide="arrow-left" width="18" height="18" aria-hidden="true"></i>
+              <span data-es="Izquierda" data-en="Left">Izquierda</span>
+            </button>
+            <button type="button" class="btn btn-primary" onclick="fireEcoLeaf()">
+              <i data-lucide="sparkles" width="18" height="18" aria-hidden="true"></i>
+              <span data-es="Lanzar Eco-Hoja (Espacio)" data-en="Launch Eco-Leaf (Space)">Lanzar Eco-Hoja (Espacio)</span>
+            </button>
+            <button type="button" class="btn btn-secondary" onmousedown="setMoveDir(1)" onmouseup="setMoveDir(0)" ontouchstart="setMoveDir(1)" ontouchend="setMoveDir(0)" onclick="nudgePigeon(28)">
+              <span data-es="Derecha" data-en="Right">Derecha</span>
+              <i data-lucide="arrow-right" width="18" height="18" aria-hidden="true"></i>
+            </button>
+          </div>
+
+          <div class="touch-pad" id="controls-flight" style="display: none;">
+            <button type="button" class="btn btn-primary" onclick="triggerFlightJump()">
+              <i data-lucide="arrow-up" width="18" height="18" aria-hidden="true"></i>
+              <span data-es="Saltar / Doble Salto (Espacio o Tocar)" data-en="Jump / Double Jump (Space or Tap)">Saltar / Doble Salto (Espacio o Tocar)</span>
+            </button>
+          </div>
+
+          <span class="kicker" style="margin: 0;" id="game-instructions" data-es="Usa flechas ← → o A/D para mover, Espacio para lanzar eco-hojas y atrapar migajas." data-en="Use ← → or A/D keys to move, Space to launch eco-leaves and catch crumbs.">
+            Usa flechas ← → o A/D para mover, Espacio para lanzar eco-hojas y atrapar migajas.
+          </span>
+        </div>
+
+        <div class="eco-fact-banner" id="eco-fact-banner">
+          <i data-lucide="info" width="18" height="18" aria-hidden="true"></i>
+          <span id="eco-fact-text">Dato ecológico: Las botellas PET (RIC 1) tardan entre 100 y 500 años en degradarse; ¡usa tomatodo reutilizable!</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. MURO DE MEMES -->
+    <section class="section-block reveal-on-scroll" id="memes">
+      <div class="section-head">
+        <span class="kicker" data-es="02 • Cultura y Humor Ambiental" data-en="02 • Eco Culture & Humor">02 • Cultura y Humor Ambiental</span>
+        <h2 class="section-title" data-es="Muro de Memes: ¡No seas migajero con el planeta!" data-en="Meme Wall: Don't leave crumbs for the planet!">Muro de Memes: ¡No seas migajero con el planeta!</h2>
+        <p class="section-lede" data-es="Seis tarjetas con humor estudiantil de Cuenca para compartir conciencia en redes y pasillos. Copia cualquier frase con un clic." data-en="Six pastel cards with student humor from Cuenca to spread awareness in hallways and social media. Copy any quote with one click.">
+          Seis tarjetas con humor estudiantil de Cuenca para compartir conciencia en redes y pasillos. Copia cualquier frase con un clic.
+        </p>
+      </div>
+
+      <div class="card-grid" id="meme-grid">
+        <!-- Meme 1 -->
+        <article class="meme-card is-pastel-pink">
+          <div>
+            <span class="kicker" style="color: inherit;">MEME 01 • PLÁSTICO</span>
+            <p class="meme-quote">«Tu ex tardó menos en olvidarte que una funda plástica en degradarse».</p>
+          </div>
+          <p class="meme-sub">El chiste pasa. El plástico se queda siglos.</p>
+          <div class="meme-footer">
+            <svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true">
+              <circle cx="20" cy="20" r="18" fill="#FFFDF8"/>
+              <path d="M13 15 L27 15 L25 30 L15 30 Z" fill="#F2A9BC" stroke="#7B2841" stroke-width="2"/>
+              <path d="M16 15 C16 10, 24 10, 24 15" fill="none" stroke="#7B2841" stroke-width="2"/>
+            </svg>
+            <button type="button" class="copy-btn" onclick="copyMemeText(this, 0)">
+              <i data-lucide="copy" width="15" height="15" aria-hidden="true"></i>
+              <span data-es="Copiar frase" data-en="Copy quote">Copiar frase</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- Meme 2 -->
+        <article class="meme-card is-pastel-sky">
+          <div>
+            <span class="kicker" style="color: inherit;">MEME 02 • PLANETA</span>
+            <p class="meme-quote">«La Tierra soportando que la contaminen todos los días y aun así dándonos atardeceres bonitos».</p>
+          </div>
+          <p class="meme-sub">Definición gráfica de ser migajero :(</p>
+          <div class="meme-footer">
+            <svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true">
+              <circle cx="20" cy="20" r="18" fill="#FFFDF8"/>
+              <circle cx="20" cy="20" r="11" fill="#4D8FB3" stroke="#1B5270" stroke-width="2"/>
+              <path d="M14 17 Q20 12 24 19 Q20 26 14 23 Z" fill="#D8EDE0"/>
+            </svg>
+            <button type="button" class="copy-btn" onclick="copyMemeText(this, 1)">
+              <i data-lucide="copy" width="15" height="15" aria-hidden="true"></i>
+              <span data-es="Copiar frase" data-en="Copy quote">Copiar frase</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- Meme 3 -->
+        <article class="meme-card is-pastel-sage">
+          <div>
+            <span class="kicker" style="color: inherit;">MEME 03 • OXÍGENO</span>
+            <p class="meme-quote">«Te di todo mi oxígeno y me pagaste con puro dióxido de carbono».</p>
+          </div>
+          <p class="meme-sub">Tus desechos mal clasificados contaminan el aire.</p>
+          <div class="meme-footer">
+            <svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true">
+              <circle cx="20" cy="20" r="18" fill="#FFFDF8"/>
+              <path d="M20 9 C27 12, 29 22, 20 29 C11 22, 13 12, 20 9 Z" fill="#376B4E"/>
+              <path d="M20 12 L20 29" stroke="#D8EDE0" stroke-width="2"/>
+            </svg>
+            <button type="button" class="copy-btn" onclick="copyMemeText(this, 2)">
+              <i data-lucide="copy" width="15" height="15" aria-hidden="true"></i>
+              <span data-es="Copiar frase" data-en="Copy quote">Copiar frase</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- Meme 4 -->
+        <article class="meme-card is-pastel-mustard">
+          <div>
+            <span class="kicker" style="color: inherit;">MEME 04 • CAMPAÑA</span>
+            <p class="meme-quote">«No me dice que me quiere, pero sé que lo siente».</p>
+          </div>
+          <p class="meme-sub">Un mundo sin migajas es mejor.</p>
+          <div class="meme-footer">
+            <svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true">
+              <circle cx="20" cy="20" r="18" fill="#FFFDF8"/>
+              <ellipse cx="19" cy="23" rx="8" ry="6" fill="#E9E1D2" stroke="#28302A" stroke-width="1.8"/>
+              <circle cx="23" cy="15" r="5" fill="#FFFDF8" stroke="#28302A" stroke-width="1.8"/>
+              <path d="M18 19 L27 19 L25 22 L19 22 Z" fill="#376B4E"/>
+            </svg>
+            <button type="button" class="copy-btn" onclick="copyMemeText(this, 3)">
+              <i data-lucide="copy" width="15" height="15" aria-hidden="true"></i>
+              <span data-es="Copiar frase" data-en="Copy quote">Copiar frase</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- Meme 5 -->
+        <article class="meme-card is-pastel-pink">
+          <div>
+            <span class="kicker" style="color: inherit;">MEME 05 • REFLEXIÓN</span>
+            <p class="meme-quote">«Los seres humanos tienen dos vidas y la segunda comienza cuando se dan cuenta de que solo tienen una». — Confucio.</p>
+          </div>
+          <p class="meme-sub">Cuida el planeta para disfrutar de él.</p>
+          <div class="meme-footer">
+            <svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true">
+              <circle cx="20" cy="20" r="18" fill="#FFFDF8"/>
+              <circle cx="20" cy="20" r="9" fill="#F7E4B4" stroke="#8B5D19" stroke-width="2"/>
+              <path d="M20 7 L20 10 M20 30 L20 33 M7 20 L10 20 M30 20 L33 20" stroke="#8B5D19" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <button type="button" class="copy-btn" onclick="copyMemeText(this, 4)">
+              <i data-lucide="copy" width="15" height="15" aria-hidden="true"></i>
+              <span data-es="Copiar frase" data-en="Copy quote">Copiar frase</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- Meme 6 -->
+        <article class="meme-card is-pastel-sky">
+          <div>
+            <span class="kicker" style="color: inherit;">MEME 06 • PATIO ESCOLAR</span>
+            <p class="meme-quote">«Mi amigo al que le decimos pato solo se alimenta de migajas».</p>
+          </div>
+          <p class="meme-sub">No deseches tus migajas en el piso.</p>
+          <div class="meme-footer">
+            <svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true">
+              <circle cx="20" cy="20" r="18" fill="#FFFDF8"/>
+              <rect x="13" y="14" width="14" height="16" rx="2" fill="#D8EDE0" stroke="#1B442E" stroke-width="2"/>
+              <path d="M11 14 L29 14 M17 11 L23 11" stroke="#1B442E" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <button type="button" class="copy-btn" onclick="copyMemeText(this, 5)">
+              <i data-lucide="copy" width="15" height="15" aria-hidden="true"></i>
+              <span data-es="Copiar frase" data-en="Copy quote">Copiar frase</span>
+            </button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 3. MATEMÁTICAS -->
+    <section class="section-block reveal-on-scroll" id="matematicas">
+      <div class="section-head">
+        <span class="kicker" data-es="03 • Análisis Cuantitativo y Álgebra" data-en="03 • Quantitative Analysis & Algebra">03 • Análisis Cuantitativo y Álgebra</span>
+        <h2 class="section-title" data-es="Matemáticas: 15.775 kg de residuos medidos y modelados con valor absoluto" data-en="Mathematics: 15.775 kg of waste measured and modeled with absolute value">Matemáticas: 15.775 kg de residuos medidos y modelados con valor absoluto</h2>
+        <p class="section-lede" data-es="Durante tres días de recolección en el Colegio Benigno Malo pesamos 15.775 kg de desechos con un promedio diario de 5.258 kg. Explora su composición porcentual y la demostración algebraica de sus cotas." data-en="During three days of collection at Benigno Malo High School we weighed 15.775 kg of waste with a daily average of 5.258 kg. Explore its percentage breakdown and algebraic proofs.">
+          Durante tres días de recolección en el Colegio Benigno Malo pesamos 15.775 kg de desechos con un promedio diario de 5.258 kg. Explora su composición porcentual y la demostración algebraica de sus cotas.
+        </p>
+      </div>
+
+      <!-- KPIs de los 3 días -->
+      <div class="kpi-row">
+        <div class="kpi-card">
+          <span class="kpi-label" data-es="Día 1 de recolección" data-en="Collection Day 1">Día 1 de recolección</span>
+          <span class="kpi-value">5.310 kg</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label" data-es="Día 2 de recolección" data-en="Collection Day 2">Día 2 de recolección</span>
+          <span class="kpi-value">5.000 kg</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label" data-es="Día 3 de recolección" data-en="Collection Day 3">Día 3 de recolección</span>
+          <span class="kpi-value">5.465 kg</span>
+        </div>
+        <div class="kpi-card" style="background-color: var(--primary-container); color: var(--on-primary-container);">
+          <span class="kpi-label" style="color: inherit;" data-es="Total en 3 días" data-en="3-Day Total">Total en 3 días</span>
+          <span class="kpi-value" style="color: inherit;">15.775 kg</span>
+        </div>
+        <div class="kpi-card" style="background-color: var(--pastel-mustard); color: var(--on-pastel-mustard);">
+          <span class="kpi-label" style="color: inherit;" data-es="Promedio diario" data-en="Daily Average">Promedio diario</span>
+          <span class="kpi-value" style="color: inherit;">5.258 kg</span>
+        </div>
+      </div>
+
+      <div class="two-col-grid">
+        <!-- Gráfico interactivo de residuos -->
+        <div class="card is-interactive">
+          <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--space-sm); margin-bottom: var(--space-md);">
+            <h3 style="margin: 0; font-family: var(--font-headline);" data-es="Composición y registro diario" data-en="Waste Composition & Daily Log">Composición y registro diario</h3>
+            <div class="lang-switch" role="group" aria-label="Cambiar gráfico matemático">
+              <button type="button" id="btn-chart-comp" class="lang-btn is-active" onclick="switchMathChart('composition')" data-es="Composición %" data-en="Composition %">Composición %</button>
+              <button type="button" id="btn-chart-days" class="lang-btn" onclick="switchMathChart('days')" data-es="3 Días (kg)" data-en="3 Days (kg)">3 Días (kg)</button>
+            </div>
+          </div>
+
+          <div class="chart-box">
+            <canvas id="math-chart" aria-label="Gráfico interactivo de residuos recolectados"></canvas>
+          </div>
+
+          <div class="sticker-row" style="margin-top: var(--space-md);" id="math-category-buttons">
+            <button type="button" class="btn btn-secondary" onclick="highlightMathCategory(0)" data-es="Botellas: 40% (6.310 kg)" data-en="Bottles: 40% (6.310 kg)">Botellas: 40% (6.310 kg)</button>
+            <button type="button" class="btn btn-secondary" onclick="highlightMathCategory(1)" data-es="Papeles: 30% (4.733 kg)" data-en="Paper: 30% (4.733 kg)">Papeles: 30% (4.733 kg)</button>
+            <button type="button" class="btn btn-secondary" onclick="highlightMathCategory(2)" data-es="Restos comunes: 30% (4.733 kg)" data-en="Common waste: 30% (4.733 kg)">Restos comunes: 30% (4.733 kg)</button>
+          </div>
+          <p id="math-category-note" style="margin: var(--space-sm) 0 0 0; font-size: 0.92rem; color: var(--on-surface-variant);" data-es="Haz clic en una categoría para inspeccionar su equivalencia sobre los 15.775 kg totales." data-en="Click a category to inspect its equivalence out of the 15.775 kg total.">
+            Haz clic en una categoría para inspeccionar su equivalencia sobre los 15.775 kg totales.
+          </p>
+        </div>
+
+        <!-- Demostración explícita de ecuaciones con valor absoluto -->
+        <div class="card is-leaf-highlight">
+          <h3 style="margin: 0 0 var(--space-md) 0; font-family: var(--font-headline);" data-es="Demostración con Valor Absoluto" data-en="Absolute Value Equations Proof">Demostración con Valor Absoluto</h3>
+
+          <div class="math-proof" style="margin-bottom: var(--space-md);">
+            <span class="kpi-label" data-es="Ecuación 1: Rango máximo y mínimo de variación (±0.710 kg)" data-en="Equation 1: Maximum and minimum range (±0.710 kg)">Ecuación 1: Rango máximo y mínimo de variación (±0.710 kg)</span>
+            <div class="math-eq">|x − 5.258| = 0.710</div>
+            <div class="math-steps">
+              <div class="math-branch">
+                <strong data-es="Caso positivo (+):" data-en="Positive case (+):">Caso positivo (+):</strong><br>
+                x − 5.258 = 0.710<br>
+                x = 5.258 + 0.710<br>
+                <strong>x<sub>máx</sub> = 5.968 kg</strong>
+              </div>
+              <div class="math-branch">
+                <strong data-es="Caso negativo (−):" data-en="Negative case (−):">Caso negativo (−):</strong><br>
+                x − 5.258 = −0.710<br>
+                x = 5.258 − 0.710<br>
+                <strong>x<sub>mín</sub> = 4.548 kg</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="math-proof">
+            <span class="kpi-label" data-es="Ecuación 2: Verificación del promedio diario (x)" data-en="Equation 2: Daily average verification (x)">Ecuación 2: Verificación del promedio diario (x)</span>
+            <div class="math-eq">|3x + 2.130| = 17.905</div>
+            <div class="math-steps">
+              <div class="math-branch">
+                <strong data-es="Solución válida (+):" data-en="Valid solution (+):">Solución válida (+):</strong><br>
+                3x + 2.130 = 17.905<br>
+                3x = 15.775<br>
+                <strong>x = 5.258 kg</strong>
+              </div>
+              <div class="math-branch is-discarded">
+                <strong data-es="Solución descartada (−):" data-en="Discarded solution (−):">Solución descartada (−):</strong><br>
+                3x + 2.130 = −17.905<br>
+                3x = −20.035<br>
+                <strong>x = −6.678 kg (no existe masa negativa)</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. FÍSICA: CALCULADORA MRU -->
+    <section class="section-block reveal-on-scroll" id="fisica">
+      <div class="section-head">
+        <span class="kicker" data-es="04 • Cinemática y Patrullas Verdes" data-en="04 • Kinematics & Green Patrols">04 • Cinemática y Patrullas Verdes</span>
+        <h2 class="section-title" data-es="Física (MRU): Calcula tu recorrido al Punto Verde" data-en="Physics (Uniform Linear Motion): Calculate your walk to the Green Point">Física (MRU): Calcula tu recorrido al Punto Verde</h2>
+        <p class="section-lede" data-es="Basado en la actividad «Cronometrando las Patrullas Verdes», ingresa la longitud de tu paso y la distancia hasta el basurero (entre 10 m y 15 m) para calcular rapidez media, número de pasos y tiempo de traslado." data-en="Based on the «Timing Green Patrols» lab, enter your step length and bin distance (10 m to 15 m) to compute average speed, step count, and travel time.">
+          Basado en la actividad «Cronometrando las Patrullas Verdes», ingresa la longitud de tu paso y la distancia hasta el basurero (entre 10 m y 15 m) para calcular rapidez media, número de pasos y tiempo de traslado.
+        </p>
+      </div>
+
+      <div class="card is-interactive" style="background-color: var(--surface-white); border: var(--border-soft);">
+        <div class="form-grid" style="margin-bottom: var(--space-lg);">
+          <div class="field-group">
+            <label for="input-step-len" class="field-label" data-es="Tamaño de paso del estudiante (m)" data-en="Student step length (m)">Tamaño de paso del estudiante (m)</label>
+            <div class="input-pair">
+              <input type="range" id="slider-step-len" class="input-range" min="0.40" max="1.00" step="0.01" value="0.65" oninput="syncStepFromSlider(this.value)">
+              <input type="number" id="input-step-len" class="input-number" min="0.40" max="1.00" step="0.01" value="0.65" oninput="syncStepFromNumber(this.value)">
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="input-bin-dist" class="field-label" data-es="Distancia al basurero (10 m – 15 m)" data-en="Distance to waste bin (10 m – 15 m)">Distancia al basurero (10 m – 15 m)</label>
+            <div class="input-pair">
+              <input type="range" id="slider-bin-dist" class="input-range" min="10" max="15" step="0.5" value="12.5" oninput="syncDistFromSlider(this.value)">
+              <input type="number" id="input-bin-dist" class="input-number" min="10" max="15" step="0.5" value="12.5" oninput="syncDistFromNumber(this.value)">
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="select-cadence" class="field-label" data-es="Ritmo de caminata (MRU)" data-en="Walking cadence (ULM)">Ritmo de caminata (MRU)</label>
+            <select id="select-cadence" class="input-select" onchange="updateMruCalculation()">
+              <option value="1.4" data-es="Paso tranquilo (1.4 pasos/s)" data-en="Calm pace (1.4 steps/s)">Paso tranquilo (1.4 pasos/s)</option>
+              <option value="1.8" selected data-es="Patrulla Verde estándar (1.8 pasos/s)" data-en="Standard Green Patrol (1.8 steps/s)">Patrulla Verde estándar (1.8 pasos/s)</option>
+              <option value="2.2" data-es="Paso ágil con tacho liviano (2.2 pasos/s)" data-en="Brisk pace (2.2 steps/s)">Paso ágil con tacho liviano (2.2 pasos/s)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="kpi-row" style="margin-bottom: var(--space-lg);">
+          <div class="kpi-card" style="background-color: var(--pastel-sky); color: var(--on-pastel-sky);">
+            <span class="kpi-label" style="color: inherit;" data-es="Distancia (d)" data-en="Distance (d)">Distancia (d)</span>
+            <span class="kpi-value" style="color: inherit;" id="mru-out-dist">12.50 m</span>
+          </div>
+          <div class="kpi-card" style="background-color: var(--pastel-sage); color: var(--on-pastel-sage);">
+            <span class="kpi-label" style="color: inherit;" data-es="Rapidez media (v = paso × cadencia)" data-en="Average speed (v)">Rapidez media (v = paso × cadencia)</span>
+            <span class="kpi-value" style="color: inherit;" id="mru-out-speed">1.17 m/s</span>
+          </div>
+          <div class="kpi-card" style="background-color: var(--pastel-mustard); color: var(--on-pastel-mustard);">
+            <span class="kpi-label" style="color: inherit;" data-es="Tiempo estimado (t = d / v)" data-en="Estimated time (t = d / v)">Tiempo estimado (t = d / v)</span>
+            <span class="kpi-value" style="color: inherit;" id="mru-out-time">10.68 s</span>
+          </div>
+          <div class="kpi-card" style="background-color: var(--pastel-pink); color: var(--on-pastel-pink);">
+            <span class="kpi-label" style="color: inherit;" data-es="Pasos necesarios" data-en="Steps required">Pasos necesarios</span>
+            <span class="kpi-value" style="color: inherit;" id="mru-out-steps">19 pasos</span>
+          </div>
+        </div>
+
+        <div class="two-col-grid">
+          <div class="mru-track-wrap">
+            <span class="kpi-label" data-es="Simulación del tramo recto (marcas cada 5 m)" data-en="Straight path simulation (5 m markers)">Simulación del tramo recto (marcas cada 5 m)</span>
+            <svg id="mru-svg" viewBox="0 0 560 120" width="100%" height="120" aria-label="Representación visual del desplazamiento al Punto Verde">
+              <rect x="20" y="68" width="520" height="14" rx="7" fill="#E9E1D2"/>
+              <line x1="30" y1="68" x2="30" y2="88" stroke="#28302A" stroke-width="2"/>
+              <text x="24" y="106" font-family="Geist Mono, monospace" font-size="11" fill="#4B564D">0m</text>
+              <line x1="200" y1="68" x2="200" y2="88" stroke="#6E766E" stroke-width="2"/>
+              <text x="192" y="106" font-family="Geist Mono, monospace" font-size="11" fill="#4B564D">5m</text>
+              <line x1="370" y1="68" x2="370" y2="88" stroke="#6E766E" stroke-width="2"/>
+              <text x="358" y="106" font-family="Geist Mono, monospace" font-size="11" fill="#4B564D">10m</text>
+              <line x1="540" y1="68" x2="540" y2="88" stroke="#376B4E" stroke-width="2.5"/>
+              <text x="518" y="106" font-family="Geist Mono, monospace" font-size="11" fill="#1B442E">15m</text>
+              <!-- Vector desplazamiento -->
+              <line id="mru-vector-line" x1="30" y1="75" x2="455" y2="75" stroke="#376B4E" stroke-width="6" stroke-linecap="round"/>
+              <!-- Aula -->
+              <circle cx="30" cy="46" r="14" fill="#FBE4E9" stroke="#7B2841" stroke-width="2"/>
+              <text x="30" y="50" text-anchor="middle" font-family="Geist Mono, monospace" font-size="10" font-weight="600" fill="#7B2841">AULA</text>
+              <!-- Punto Verde móvil según distancia -->
+              <g id="mru-bin-marker" transform="translate(455, 24)">
+                <rect x="-14" y="0" width="28" height="32" rx="5" fill="#376B4E" stroke="#1B442E" stroke-width="2"/>
+                <path d="M-16 0 L16 0" stroke="#1B442E" stroke-width="3" stroke-linecap="round"/>
+                <text x="0" y="20" text-anchor="middle" font-family="Geist Mono, monospace" font-size="9" fill="#FFFFFF">3R</text>
+              </g>
+            </svg>
+            <p class="mascot-caption" id="mru-formula-text">Ecuación MRU: d = v · t → 12.50 m = 1.17 m/s × 10.68 s</p>
+          </div>
+
+          <div class="mru-track-wrap">
+            <span class="kpi-label" data-es="Gráfica Posición vs. Tiempo (d – t)" data-en="Position vs. Time Graph (d – t)">Gráfica Posición vs. Tiempo (d – t)</span>
+            <div style="position: relative; min-height: 165px; height: 165px;">
+              <canvas id="mru-chart" aria-label="Gráfica lineal posición contra tiempo del MRU"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. SECCIONES EDUCATIVAS INTERDISCIPLINARIAS (MATERIAS) -->
+    <section class="section-block reveal-on-scroll" id="materias">
+      <div class="section-head">
+        <span class="kicker" data-es="05 • Proyecto Interdisciplinar 1.º BGU «C»" data-en="05 • Interdisciplinary Project 1st BGU «C»">05 • Proyecto Interdisciplinar 1.º BGU «C»</span>
+        <h2 class="section-title" data-es="Todas las materias unidas por un Benigno Malo sostenible" data-en="Every subject united for a sustainable Benigno Malo">Todas las materias unidas por un Benigno Malo sostenible</h2>
+        <p class="section-lede" data-es="Desde los hitos históricos de la Revolución Industrial hasta la química de polímeros, el ciclo del carbono, los juegos con material reciclado y las finanzas del reciclaje escolar." data-en="From Industrial Revolution milestones to polymer chemistry, carbon cycle ecology, recycled PE games, and school recycling finance.">
+          Desde los hitos históricos de la Revolución Industrial hasta la química de polímeros, el ciclo del carbono, los juegos con material reciclado y las finanzas del reciclaje escolar.
+        </p>
+      </div>
+
+      <!-- HISTORIA: LÍNEA DE TIEMPO INTERACTIVA -->
+      <article class="card is-interactive" style="background-color: var(--surface-white); border: var(--border-soft);">
+        <div style="margin-bottom: var(--space-md);">
+          <span class="kicker" data-es="Historia • Línea de tiempo interactiva" data-en="History • Interactive Timeline">Historia • Línea de tiempo interactiva</span>
+          <h3 style="margin: 0; font-family: var(--font-headline); font-size: var(--subhead-size);" data-es="De la Revolución Industrial (1780–1860) al siglo XXI: origen y escalada de la contaminación" data-en="From the Industrial Revolution (1780–1860) to the 21st Century: origin and escalation of pollution">
+            De la Revolución Industrial (1780–1860) al siglo XXI: origen y escalada de la contaminación
+          </h3>
+        </div>
+
+        <div class="timeline-shell">
+          <div class="timeline-list" id="timeline-list" role="listbox" aria-label="Hitos históricos de la contaminación">
+            <!-- Rellenado dinámicamente por JS para soportar ES/EN -->
+          </div>
+          <div class="timeline-detail" id="timeline-detail">
+            <!-- Rellenado dinámicamente -->
+          </div>
+        </div>
+      </article>
+
+      <!-- BIOLOGÍA -->
+      <article class="card is-pastel-sage">
+        <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--space-sm); margin-bottom: var(--space-md);">
+          <div>
+            <span class="kicker" style="color: inherit;" data-es="Biología • Ecosistemas y Ciclos Biogeoquímicos" data-en="Biology • Ecosystems & Biogeochemical Cycles">Biología • Ecosistemas y Ciclos Biogeoquímicos</span>
+            <h3 style="margin: 0; font-family: var(--font-headline); font-size: var(--subhead-size);" data-es="Residuos orgánicos, ciclo de nutrientes y alteración del ciclo del carbono" data-en="Organic waste, nutrient cycling & disruption of the carbon cycle">
+              Residuos orgánicos, ciclo de nutrientes y alteración del ciclo del carbono
+            </h3>
+          </div>
+          <div class="lang-switch" role="group" aria-label="Comparar estado del ciclo del carbono">
+            <button type="button" id="btn-bio-natural" class="lang-btn is-active" onclick="setBioMode('natural')" data-es="Ciclo en equilibrio" data-en="Balanced cycle">Ciclo en equilibrio</button>
+            <button type="button" id="btn-bio-altered" class="lang-btn" onclick="setBioMode('altered')" data-es="Ciclo alterado" data-en="Disrupted cycle">Ciclo alterado</button>
+          </div>
+        </div>
+
+        <div class="two-col-grid">
+          <div id="bio-text-panel">
+            <p style="margin-top: 0;">
+              <strong>Ciclo de nutrientes (Kooijman, 2010):</strong> Los ecosistemas reciclan materia entre componentes bióticos y abióticos gracias a la energía solar y a los descomponedores (bacterias y hongos), devolviendo nitrógeno, fósforo y azufre al suelo en forma de humus útil para las plantas.
+            </p>
+            <p style="margin-bottom: 0;">
+              <strong>Ciclo del carbono:</strong> El carbono forma todas las moléculas orgánicas de la vida. En equilibrio, el CO₂ atmosférico, la fotosíntesis vegetal, el ión bicarbonato marino (HCO₃⁻) y los depósitos fósiles subterráneos mantienen estable la temperatura planetaria.
+            </p>
+          </div>
+          <div style="background-color: var(--surface-white); border-radius: var(--rounded); padding: var(--space-md); color: var(--on-surface);">
+            <svg id="bio-svg" viewBox="0 0 360 185" width="100%" height="185" aria-label="Diagrama del ciclo del carbono">
+              <rect x="0" y="0" width="360" height="185" rx="12" fill="#FFFDF8"/>
+              <circle cx="56" cy="44" r="24" fill="#FBF0C9" stroke="#8B5D19" stroke-width="2"/>
+              <text x="56" y="48" text-anchor="middle" font-family="Geist Mono, monospace" font-size="11" font-weight="600" fill="#6B490A">SOL</text>
+              <rect x="130" y="22" width="180" height="38" rx="19" fill="#DFF0FA" stroke="#1B5270" stroke-width="2"/>
+              <text id="bio-svg-atm" x="220" y="45" text-anchor="middle" font-family="Geist Mono, monospace" font-size="11" font-weight="600" fill="#1B5270">Atmósfera: CO₂ en equilibrio</text>
+              <path d="M56 146 L112 104 L168 146 Z" fill="#376B4E"/>
+              <rect x="104" y="146" width="16" height="22" fill="#6B4A2E"/>
+              <rect x="200" y="122" width="136" height="44" rx="10" fill="#D8EDE0" stroke="#1B442E" stroke-width="2"/>
+              <text id="bio-svg-sink" x="268" y="142" text-anchor="middle" font-family="Geist Mono, monospace" font-size="10" font-weight="600" fill="#1B442E">Descomposición orgánica</text>
+              <text id="bio-svg-sink2" x="268" y="156" text-anchor="middle" font-family="Geist Mono, monospace" font-size="10" fill="#1B442E">y sumideros naturales</text>
+              <path d="M140 94 L168 64" stroke="#376B4E" stroke-width="3" stroke-linecap="round"/>
+              <path d="M268 62 L268 118" stroke="#4D8FB3" stroke-width="3" stroke-dasharray="4 4"/>
+            </svg>
+          </div>
+        </div>
+      </article>
+
+      <!-- QUÍMICA -->
+      <article class="card is-interactive" style="background-color: var(--surface-white); border: var(--border-soft);">
+        <span class="kicker" data-es="Química • Informe del Bar Escolar y Cancha Azul" data-en="Chemistry • School Tuck Shop & Blue Court Report">Química • Informe del Bar Escolar y Cancha Azul</span>
+        <h3 style="margin: 0 0 var(--space-sm) 0; font-family: var(--font-headline); font-size: var(--subhead-size);" data-es="Enlaces covalentes C–C (~348 kJ/mol), degradación de hasta 500 años y Química Verde (3R)" data-en="C–C Covalent Bonds (~348 kJ/mol), 500-year persistence & Green Chemistry (3R)">
+          Enlaces covalentes C–C (~348 kJ/mol), degradación de hasta 500 años y Química Verde (3R)
+        </h3>
+        <p data-es="Todos los envases recolectados en la cancha azul y pasillos del Benigno Malo son polímeros sintéticos formados por cadenas de enlaces covalentes simples Carbono–Carbono (C–C) y Carbono–Hidrógeno (C–H). Su altísima energía de disociación (~348 kJ/mol) y la ausencia de enzimas biodegradadoras naturales impiden que hongos o bacterias los digieran durante siglos." data-en="All containers collected on Benigno Malo's blue court and hallways are synthetic polymers built from Carbon–Carbon (C–C) and Carbon–Hydrogen (C–H) covalent bonds. Their high dissociation energy (~348 kJ/mol) and lack of natural enzymes keep them intact for centuries.">
+          Todos los envases recolectados en la cancha azul y pasillos del Benigno Malo son polímeros sintéticos formados por cadenas de enlaces covalentes simples Carbono–Carbono (C–C) y Carbono–Hidrógeno (C–H). Su altísima energía de disociación (~348 kJ/mol) y la ausencia de enzimas biodegradadoras naturales impiden que hongos o bacterias los digieran durante siglos.
+        </p>
+
+        <div class="table-wrap" style="margin: var(--space-md) 0;">
+          <table>
+            <thead>
+              <tr>
+                <th data-es="Residuo real del bar escolar" data-en="Real tuck shop waste">Residuo real del bar escolar</th>
+                <th data-es="Polímero y código RIC" data-en="Polymer & RIC code">Polímero y código RIC</th>
+                <th data-es="Fórmula" data-en="Formula">Fórmula</th>
+                <th data-es="¿Biodegradable?" data-en="Biodegradable?">¿Biodegradable?</th>
+                <th data-es="Tiempo de degradación" data-en="Degradation time">Tiempo de degradación</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Botella de Agua Vivant</strong></td>
+                <td>Polietilentereftalato (PET) • RIC 1</td>
+                <td><code>(C₁₀H₈O₄)n</code></td>
+                <td><span class="badge-no">NO</span></td>
+                <td>100 a 500 años</td>
+              </tr>
+              <tr>
+                <td><strong>Vasos Vacán</strong></td>
+                <td>Polipropileno (PP) • RIC 5</td>
+                <td><code>(C₃H₆)n</code></td>
+                <td><span class="badge-no">NO</span></td>
+                <td>100 a 400 años</td>
+              </tr>
+              <tr>
+                <td><strong>Platos Alegría (9")</strong></td>
+                <td>Poliestireno rígido (PS) • RIC 6</td>
+                <td><code>(C₈H₈)n</code></td>
+                <td><span class="badge-no">NO</span></td>
+                <td>500 años o más</td>
+              </tr>
+              <tr>
+                <td><strong>Viandas Plasti Útil</strong></td>
+                <td>Poliestireno expandido (EPS) • RIC 6</td>
+                <td><code>(C₈H₈)n</code></td>
+                <td><span class="badge-no">NO</span></td>
+                <td>No se degrada (500+ años)</td>
+              </tr>
+              <tr>
+                <td><strong>Envoltorios Nucita</strong></td>
+                <td>Laminado BOPP + PE + Aluminio • RIC 7</td>
+                <td><code>(C₃H₆)n + (C₂H₄)n + Al</code></td>
+                <td><span class="badge-no">NO</span></td>
+                <td>100 a 400 años</td>
+              </tr>
+              <tr>
+                <td><strong>Alternativa Química Verde: PLA</strong></td>
+                <td>Ácido Poliláctico (almidón de maíz/caña)</td>
+                <td><code>Enlaces éster (-COO-)</code></td>
+                <td><span class="badge-yes">SÍ (Compostable)</span></td>
+                <td>Meses en compost industrial</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="sticker-row">
+          <span class="eco-sticker is-sage" data-es="Reducir: tomatodos personales de aluminio/acero" data-en="Reduce: personal reusable bottles">Reducir: tomatodos personales de aluminio/acero</span>
+          <span class="eco-sticker is-mustard" data-es="Reutilizar: envases de almidón termoplástico (TPS)" data-en="Reuse: thermoplastic starch (TPS) containers">Reutilizar: envases de almidón termoplástico (TPS)</span>
+          <span class="eco-sticker is-sky" data-es="Reciclar: separación por código RIC 1 y RIC 5" data-en="Recycle: sorting by RIC 1 and RIC 5">Reciclar: separación por código RIC 1 y RIC 5</span>
+        </div>
+      </article>
+
+      <!-- EDUCACIÓN FÍSICA, LENGUA Y EMPRENDIMIENTO -->
+      <div class="card-grid">
+        <!-- Educación Física -->
+        <article class="card is-pastel-sky">
+          <span class="kicker" style="color: inherit;" data-es="Educación Física • Recreación Sostenible" data-en="Physical Education • Recycled Recreation">Educación Física • Recreación Sostenible</span>
+          <h3 style="margin: 0 0 var(--space-sm) 0; font-family: var(--font-headline);" data-es="Juegos activos con material reciclado" data-en="Active games with recycled materials">Juegos activos con material reciclado</h3>
+          <p style="margin-top: 0;" data-es="Convertimos los residuos limpios del patio en estaciones de coordinación motriz y trabajo en equipo para la cancha azul:" data-en="We turn clean courtyard waste into motor coordination and teamwork stations on the blue court:">
+            Convertimos los residuos limpios del patio en estaciones de coordinación motriz y trabajo en equipo para la cancha azul:
+          </p>
+          <ul style="padding-left: 1.2rem; margin: 0 0 var(--space-md) 0;">
+            <li data-es="Bolos con botellas PET: 6 o 10 botellas reutilizadas con agua/arena para derribar con balón ligero (equilibrio y puntería)." data-en="PET bottle bowling: 6 or 10 reused bottles filled with sand/water (balance and aim)."><strong>Bolos con botellas PET:</strong> 6 o 10 botellas reutilizadas con agua/arena para derribar con balón ligero (equilibrio y puntería).</li>
+            <li data-es="Lanzamiento de tapas a caja: precisión óculo-manual lanzando tapas plásticas desde 3 m y 5 m hacia cajas clasificadoras de colores." data-en="Bottle-cap toss: hand-eye accuracy throwing plastic caps from 3 m and 5 m into color-coded sorting boxes."><strong>Lanzamiento de tapas a caja:</strong> precisión óculo-manual lanzando tapas plásticas desde 3 m y 5 m hacia cajas clasificadoras de colores.</li>
+          </ul>
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: var(--space-sm); background-color: var(--surface-white); padding: var(--space-sm) var(--space-md); border-radius: var(--rounded); color: var(--on-surface);">
+            <span class="kpi-label" style="margin: 0;" id="pe-score-label">Marcador aula: 0 pts</span>
+            <div style="display: flex; gap: var(--space-xs);">
+              <button type="button" class="btn btn-primary" style="min-height: 38px; padding: 4px 12px;" onclick="addPePoints(10)">+10 Bolo</button>
+              <button type="button" class="btn btn-secondary" style="min-height: 38px; padding: 4px 12px;" onclick="addPePoints(5)">+5 Tapa</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Lengua y Literatura -->
+        <article class="card is-pastel-pink">
+          <span class="kicker" style="color: inherit;" data-es="Lengua y Literatura • Comunicación Persuasiva" data-en="Language & Literature • Persuasive Communication">Lengua y Literatura • Comunicación Persuasiva</span>
+          <h3 style="margin: 0 0 var(--space-sm) 0; font-family: var(--font-headline);" data-es="Análisis crítico, afiches y expresión creativa" data-en="Critical analysis, posters & creative expression">Análisis crítico, afiches y expresión creativa</h3>
+          <p style="margin-top: 0;" data-es="¿Por qué arrojamos basura cuando el tacho está a pocos metros? Desde Lengua y Literatura analizamos la brecha entre discurso y práctica cotidiana mediante:" data-en="Why do people litter when a bin is meters away? In Language & Literature we examine this gap through:">
+            ¿Por qué arrojamos basura cuando el tacho está a pocos metros? Desde Lengua y Literatura analizamos la brecha entre discurso y práctica cotidiana mediante:
+          </p>
+          <ul style="padding-left: 1.2rem; margin: 0;">
+            <li data-es="Afiches con metáfora urbana: el concepto de «no dejar migajas» conecta el cuidado de las aves del patio con el respeto mutuo." data-en="Urban-metaphor posters: «no crumbs left behind» links caring for courtyard birds with mutual respect."><strong>Afiches con metáfora urbana:</strong> el concepto de «no dejar migajas» conecta el cuidado de las aves del patio con el respeto mutuo.</li>
+            <li data-es="Humor gráfico y ecoalfabetización: uso de ironía respetuosa en memes estudiantiles para lograr recordación sin sermones." data-en="Graphic humor & ecoliteracy: respectful irony in student memes to achieve recall without lecturing."><strong>Humor gráfico y ecoalfabetización:</strong> uso de ironía respetuosa en memes estudiantiles para lograr recordación sin sermones.</li>
+            <li data-es="Señalética clara en aulas y Punto Verde: verbos de acción directa y lectura inmediata." data-en="Clear signage in classrooms and Green Point: direct action verbs and instant legibility."><strong>Señalética clara en aulas y Punto Verde:</strong> verbos de acción directa y lectura inmediata.</li>
+          </ul>
+        </article>
+
+        <!-- Emprendimiento y Gestión -->
+        <article class="card is-pastel-mustard">
+          <span class="kicker" style="color: inherit;" data-es="Emprendimiento y Gestión • Economía Circular" data-en="Entrepreneurship • Circular Economy">Emprendimiento y Gestión • Economía Circular</span>
+          <h3 style="margin: 0 0 var(--space-sm) 0; font-family: var(--font-headline);" data-es="Análisis financiero del reciclaje escolar" data-en="Financial analysis of school recycling">Análisis financiero del reciclaje escolar</h3>
+          <p style="margin-top: 0;" data-es="Inspirado en los sistemas de recuperación de envases (como el modelo ÇEVKO en las fuentes), separar PET y papel convierte un costo de desecho en capital educativo:" data-en="Inspired by packaging recovery models (such as ÇEVKO in our sources), sorting PET and paper turns waste costs into educational capital:">
+            Inspirado en los sistemas de recuperación de envases (como el modelo ÇEVKO en las fuentes), separar PET y papel convierte un costo de desecho en capital educativo:
+          </p>
+          <div style="background-color: var(--surface-white); padding: var(--space-md); border-radius: var(--rounded); color: var(--on-surface); font-size: 0.9rem;">
+            <div class="field-group" style="margin-bottom: var(--space-sm);">
+              <label for="input-months-proj" class="field-label" data-es="Proyección escolar (meses de clase):" data-en="School projection (months):">Proyección escolar (meses de clase):</label>
+              <input type="range" id="input-months-proj" class="input-range" min="1" max="10" step="1" value="5" oninput="updateFinanceCalc(this.value)">
+            </div>
+            <p style="margin: 0; font-family: var(--font-label); font-size: 0.85rem;" id="finance-summary">
+              En 5 meses (aprox. 63 kg/mes según tasa de 15.775 kg / 3 días lectivos): ~315.5 kg recuperados (126.2 kg PET + 94.7 kg papel), generando fondo verde estimado para mantenimiento de señalética y bolsas compostables.
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- EDUCACIÓN PARA LA CIUDADANÍA (SECCIÓN DEDICADA Y EXPLÍCITA) -->
+    <section class="section-block reveal-on-scroll" id="ciudadania">
+      <div class="section-head">
+        <span class="kicker" data-es="06 • Sección Dedicada: Educación para la Ciudadanía" data-en="06 • Dedicated Section: Citizenship Education">06 • Sección Dedicada: Educación para la Ciudadanía</span>
+        <h2 class="section-title" data-es="Educación para la Ciudadanía: Derechos de la Naturaleza y responsabilidad en Cuenca" data-en="Citizenship Education: Rights of Nature & Civic Duty in Cuenca">Educación para la Ciudadanía: Derechos de la Naturaleza y responsabilidad en Cuenca</h2>
+        <p class="section-lede" data-es="El cuidado del entorno escolar y público es un ejercicio democrático y constitucional. En Ecuador, la Naturaleza (Pachamama) es sujeto de derechos, lo que exige participación activa de cada estudiante de 1.º BGU «C»." data-en="Caring for school and public spaces is a constitutional and civic duty. In Ecuador, Nature (Pachamama) holds legal rights, requiring active participation from every 1st BGU «C» student.">
+          El cuidado del entorno escolar y público es un ejercicio democrático y constitucional. En Ecuador, la Naturaleza (Pachamama) es sujeto de derechos, lo que exige participación activa de cada estudiante de 1.º BGU «C».
+        </p>
+      </div>
+
+      <div class="card-grid">
+        <div class="card is-leaf-highlight">
+          <h3 style="margin: 0 0 var(--space-sm) 0; font-family: var(--font-headline);" data-es="Derechos de la Naturaleza y Agenda 21 Local" data-en="Rights of Nature & Local Agenda 21">Derechos de la Naturaleza y Agenda 21 Local</h3>
+          <p style="margin-top: 0;" data-es="De acuerdo con los procesos locales de la Agenda 21, la ciudadanía concienciada construye sostenibilidad mediante sinergias, consenso y acción directa. En nuestra Constitución ecuatoriana, la naturaleza tiene derecho a que se respete integralmente su existencia y la regeneración de sus ciclos vitales." data-en="Under Local Agenda 21 frameworks, conscious citizens build sustainability through synergy and direct action. Under Ecuador's Constitution, Nature has the right to full respect for its existence and life-cycle regeneration.">
+            De acuerdo con los procesos locales de la Agenda 21, la ciudadanía concienciada construye sostenibilidad mediante sinergias, consenso y acción directa. En nuestra Constitución ecuatoriana, la naturaleza tiene derecho a que se respete integralmente su existencia y la regeneración de sus ciclos vitales.
+          </p>
+          <p style="margin-bottom: 0;" data-es="No botar envolturas ni migajas en la cancha azul o en las orillas de los ríos de Cuenca es respetar la vida de las aves urbanas y garantizar un ambiente sano para toda la comunidad educativa." data-en="Keeping wrappers and crumbs off the blue court and Cuenca's riverbanks protects urban birds and ensures a healthy environment for our entire school community.">
+            No botar envolturas ni migajas en la cancha azul o en las orillas de los ríos de Cuenca es respetar la vida de las aves urbanas y garantizar un ambiente sano para toda la comunidad educativa.
+          </p>
+        </div>
+
+        <div class="card" style="background-color: var(--surface-white); border: var(--border-soft);">
+          <h3 style="margin: 0 0 var(--space-sm) 0; font-family: var(--font-headline);" data-es="Pacto Ciudadano de 1.º BGU «C» (Marca tus compromisos)" data-en="1st BGU «C» Civic Pledge (Check your commitments)">Pacto Ciudadano de 1.º BGU «C» (Marca tus compromisos)</h3>
+          <div class="pledge-list" id="pledge-list">
+            <label class="pledge-item">
+              <input type="checkbox" id="pledge-1" onchange="togglePledge('pledge-1')">
+              <span data-es="Depositar botellas PET, papel y desechos orgánicos en el tacho correcto del Punto Verde." data-en="Sort PET bottles, paper, and organic waste into the proper Green Point bin.">Depositar botellas PET, papel y desechos orgánicos en el tacho correcto del Punto Verde.</span>
+            </label>
+            <label class="pledge-item">
+              <input type="checkbox" id="pledge-2" onchange="togglePledge('pledge-2')">
+              <span data-es="Traer tomatodo reutilizable al colegio para evitar botellas plásticas de un solo uso." data-en="Bring a reusable water bottle to school to avoid single-use plastic.">Traer tomatodo reutilizable al colegio para evitar botellas plásticas de un solo uso.</span>
+            </label>
+            <label class="pledge-item">
+              <input type="checkbox" id="pledge-3" onchange="togglePledge('pledge-3')">
+              <span data-es="No arrojar migajas ni envolturas al piso de la cancha azul, pasillos o espacios públicos de Cuenca." data-en="Never drop crumbs or wrappers on the blue court, hallways, or public spaces in Cuenca.">No arrojar migajas ni envolturas al piso de la cancha azul, pasillos o espacios públicos de Cuenca.</span>
+            </label>
+            <label class="pledge-item">
+              <input type="checkbox" id="pledge-4" onchange="togglePledge('pledge-4')">
+              <span data-es="Participar activamente en las Patrullas Verdes y motivar con respeto a mis compañeros." data-en="Actively join Green Patrols and encourage classmates respectfully.">Participar activamente en las Patrullas Verdes y motivar con respeto a mis compañeros.</span>
+            </label>
+          </div>
+          <p class="mascot-caption" style="margin-top: var(--space-sm);" id="pledge-progress">Compromisos activos: 0 de 4</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- INGLÉS (SECCIÓN DEDICADA) -->
+    <section class="section-block reveal-on-scroll" id="ingles">
+      <div class="section-head">
+        <span class="kicker" data-es="07 • English Campaign Message" data-en="07 • English Campaign Message">07 • English Campaign Message</span>
+        <h2 class="section-title" data-es="Inglés: Nuestro mensaje global desde Benigno Malo" data-en="English: Our global message from Benigno Malo">Inglés: Nuestro mensaje global desde Benigno Malo</h2>
+      </div>
+
+      <div class="english-spotlight">
+        <blockquote class="english-quote">
+          “Our message is simple. We want a clean school. We want to protect our birds and our planet. We can do it with the three R's: Reduce, Reuse, Recycle. A world without crumbs is better. Thank you!”
+        </blockquote>
+
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-md);">
+          <div class="sticker-row" style="margin-top: 0;">
+            <span class="eco-sticker is-sage">Reduce</span>
+            <span class="eco-sticker is-sky">Reuse</span>
+            <span class="eco-sticker is-mustard">Recycle</span>
+            <span class="eco-sticker is-pink">Protect Our Birds</span>
+          </div>
+
+          <button type="button" class="btn btn-primary" onclick="speakEnglishMessage()">
+            <i data-lucide="volume-2" width="18" height="18" aria-hidden="true"></i>
+            <span data-es="Escuchar mensaje en inglés" data-en="Listen to English message">Escuchar mensaje en inglés</span>
+          </button>
+        </div>
+        <p id="tts-status" class="mascot-caption" style="text-align: left;"></p>
+      </div>
+    </section>
+
+    <!-- 6. FUENTES Y REFERENCIAS -->
+    <section class="section-block reveal-on-scroll" id="fuentes">
+      <div class="section-head">
+        <span class="kicker" data-es="08 • Respaldo Científico e Histórico" data-en="08 • Scientific & Historical Sources">08 • Respaldo Científico e Histórico</span>
+        <h2 class="section-title" data-es="Fuentes y Referencias" data-en="Sources & References">Fuentes y Referencias</h2>
+        <p class="section-lede" data-es="Toda la información química, ecológica, física e histórica de esta plataforma se apoya en los informes de campo del Grupo 5 y bibliografía académica de sostenibilidad." data-en="All chemical, ecological, physical, and historical data on this platform is backed by Group 5 field reports and academic sustainability literature.">
+          Toda la información química, ecológica, física e histórica de esta plataforma se apoya en los informes de campo del Grupo 5 y bibliografía académica de sostenibilidad.
+        </p>
+      </div>
+
+      <ul class="sources-list">
+        <li class="source-card">
+          <strong>Informe Científico de Química — Grupo N.º 5 (2026–2027).</strong> Composición molecular, códigos RIC, enlaces C–C y biodegradabilidad de envases del bar escolar. Colegio de Bachillerato «Benigno Malo», 1.º BGU «C», Cuenca, Ecuador.
+        </li>
+        <li class="source-card">
+          <strong>Guía Interdisciplinar 1.º BGU — «Pequeñas acciones para transformar nuestra comunidad».</strong> Metodología de Patrullas Verdes, vectores de desplazamiento y análisis MRU (d–t).
+        </li>
+        <li class="source-card">
+          <strong>Sistemas Socio-Ecológicos y Educación Ambiental (Doc. 41666).</strong> Lalonde (1974), Comisión Brundtland / WCED (1987), Reitan (2005), Kooijman (2010), UNU-IAS (2014), De Groot et al. (2018), ÇEVKO y Agenda 21 Local.
+        </li>
+        <li class="source-card">
+          <strong>Arizmendi, L. — «Crisis ambiental mundializada y era de caos climático».</strong> Revista <em>Mundo Siglo XXI</em>. Análisis del patrón fosilista, circuitos de retroalimentación climática y riesgo del permafrost siberiano hacia 2030.
+        </li>
+        <li class="source-card">
+          <strong>Historia de la Revolución Industrial (WHP 622 & RevInd).</strong> Máquinas de vapor de Newcomen (1712) y James Watt, desarrollo ferroviario de Mánchester, expansión industrial (1780–1860) e impacto de los combustibles fósiles.
+        </li>
+        <li class="source-card">
+          <strong>Cambio Climático: Causas, impactos y acciones.</strong> Simbiosis entre personas y ecosistemas, fragmentación de hábitats y límites planetarios de adaptación natural.
+        </li>
+      </ul>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div>
+      <strong style="font-family: var(--font-headline); font-size: 1.05rem;">EcoAcción • Colegio Benigno Malo • 1.º BGU «C» • Grupo 5 • Cuenca, Ecuador</strong>
+      <p style="margin: 4px 0 0 0; font-size: 0.88rem; color: var(--on-surface-variant);" data-es="Campaña «¡No más migajas!» — Un mundo sin migajas es mejor." data-en="Campaign «No More Crumbs!» — A world without crumbs is better.">
+        Campaña «¡No más migajas!» — Un mundo sin migajas es mejor.
+      </p>
+    </div>
+
+    <button type="button" class="btn btn-primary" onclick="scrollToTop()">
+      <i data-lucide="arrow-up" width="18" height="18" aria-hidden="true"></i>
+      <span data-es="Volver al inicio" data-en="Back to top">Volver al inicio</span>
+    </button>
+  </footer>
+
+  <api-shim></api-shim>
+  <script>
+    // =========================================================================
+    // ESTADO GLOBAL PERSISTENTE Y CONFIGURACIÓN
+    // =========================================================================
+    let currentLang = 'es';
+    let currentGame = 'battle';
+    let bioMode = 'natural';
+    let activeTimelineIdx = 0;
+    let peScore = 0;
+    let mathChartMode = 'composition';
+    let mathChartInstance = null;
+    let mruChartInstance = null;
+
+    const appState = {
+      lang: 'es',
+      highScoreBattle: 0,
+      highScoreFlight: 0,
+      pledges: [],
+      stepLen: 0.65,
+      binDist: 12.5,
+      cadence: 1.8
+    };
+
+    const memePhrases = [
+      `«Tu ex tardó menos en olvidarte que una funda plástica en degradarse». — El chiste pasa. El plástico se queda siglos.`,
+      `«La Tierra soportando que la contaminen todos los días y aun así dándonos atardeceres bonitos». — Definición gráfica de ser migajero :(`,
+      `«Te di todo mi oxígeno y me pagaste con puro dióxido de carbono». — Tus desechos mal clasificados contaminan el aire.`,
+      `«No me dice que me quiere, pero sé que lo siente». — Un mundo sin migajas es mejor.`,
+      `«Los seres humanos tienen dos vidas y la segunda comienza cuando se dan cuenta de que solo tienen una». — Confucio. — Cuida el planeta para disfrutar de él.`,
+      `«Mi amigo al que le decimos pato solo se alimenta de migajas». — No deseches tus migajas en el piso.`
+    ];
+
+    const ecoFacts = [
+      {
+        es: `Dato ecológico: Las botellas PET (RIC 1) tardan entre 100 y 500 años en degradarse; ¡usa tomatodo reutilizable!`,
+        en: `Eco fact: PET bottles (RIC 1) take 100 to 500 years to degrade; use a reusable bottle!`
+      },
+      {
+        es: `Dato químico: Los enlaces C–C de los plásticos requieren ~348 kJ/mol para romperse y no existen enzimas naturales para digerirlos.`,
+        en: `Chemistry fact: Plastic C–C bonds need ~348 kJ/mol to break and lack natural enzymes to digest them.`
+      },
+      {
+        es: `Dato biológico: El 75% de las enfermedades infecciosas emergentes provienen de zoonosis favorecidas por la degradación de ecosistemas.`,
+        en: `Biology fact: 75% of emerging infectious diseases are zoonotic, driven by ecosystem degradation.`
+      },
+      {
+        es: `Dato Benigno Malo: En solo 3 días recolectamos 15.775 kg de residuos en cancha azul y pasillos (40% botellas, 30% papel, 30% restos).`,
+        en: `Benigno Malo data: In just 3 days we collected 15.775 kg of waste (40% bottles, 30% paper, 30% common waste).`
+      }
+    ];
+
+    const timelineData = [
+      {
+        year: `1780–1860`,
+        titleEs: `Revolución Industrial`,
+        titleEn: `Industrial Revolution`,
+        tagEs: `Inicio de la era fósil`,
+        tagEn: `Dawn of the fossil era`,
+        descEs: `La transición de una economía agraria al sistema fabril impulsó la quema masiva de carbón y la deforestación. La contaminación atmosférica e hídrica empezó a normalizarse erróneamente como símbolo de «desarrollo».`,
+        descEn: `The shift from agrarian to factory production drove massive coal burning and deforestation. Air and water pollution began to be viewed mistakenly as a symbol of «progress».`
+      },
+      {
+        year: `1769–1800`,
+        titleEs: `James Watt y la máquina de vapor`,
+        titleEn: `James Watt & the Steam Engine`,
+        tagEs: `Energía térmica a carbón`,
+        tagEn: `Coal-powered thermal energy`,
+        descEs: `James Watt perfeccionó la máquina de vapor (partiendo del diseño de Newcomen de 1712) para bombear agua de minas de carbón y mover fábricas, trenes y barcos, multiplicando las emisiones de CO₂.`,
+        descEn: `James Watt improved the steam engine (building on Newcomen's 1712 design) to pump coal mines and power factories, trains, and ships, multiplying CO₂ emissions.`
+      },
+      {
+        year: `1790`,
+        titleEs: `Samuel Slater`,
+        titleEn: `Samuel Slater`,
+        tagEs: `Expansión fabril a América`,
+        tagEn: `Factory spread to America`,
+        descEs: `Introdujo la tecnología textil mecanizada británica en Estados Unidos (Pawtucket), consolidando el modelo industrial de producción a gran escala y vertido de residuos en ríos.`,
+        descEn: `Brought British mechanized textile machinery to the United States, expanding large-scale factory production and industrial river discharge.`
+      },
+      {
+        year: `1800`,
+        titleEs: `Alessandro Volta`,
+        titleEn: `Alessandro Volta`,
+        tagEs: `Pila voltaica`,
+        tagEn: `Voltaic pile`,
+        descEs: `Inventó la primera batería eléctrica continua (pila voltaica), sentando las bases de la electroquímica y del futuro almacenamiento energético.`,
+        descEn: `Invented the first continuous electrical battery, laying the foundation for electrochemistry and modern energy storage.`
+      },
+      {
+        year: `1800`,
+        titleEs: `William Nicholson`,
+        titleEn: `William Nicholson`,
+        tagEs: `Electrólisis del agua`,
+        tagEn: `Water electrolysis`,
+        descEs: `Junto a Anthony Carlisle, descompuso el agua en hidrógeno y oxígeno usando electricidad de la pila de Volta, abriendo paso a la química industrial moderna.`,
+        descEn: `Alongside Anthony Carlisle, split water into hydrogen and oxygen using Volta's pile, launching modern industrial electrochemistry.`
+      },
+      {
+        year: `1830`,
+        titleEs: `Ferrocarril de Mánchester`,
+        titleEn: `Manchester Railway`,
+        tagEs: `Revolución del transporte`,
+        tagEn: `Transport revolution`,
+        descEs: `La línea Liverpool–Mánchester consolidó el ferrocarril a vapor como motor logístico industrial, acelerando el consumo de carbón y la transformación territorial.`,
+        descEn: `The Liverpool–Manchester line established steam railways as industrial logistics engines, accelerating coal consumption and landscape change.`
+      },
+      {
+        year: `1840`,
+        titleEs: `Justus von Liebig`,
+        titleEn: `Justus von Liebig`,
+        tagEs: `Química agrícola`,
+        tagEn: `Agricultural chemistry`,
+        descEs: `Formulando la ley del mínimo en nutrición vegetal, impulsó el uso de fertilizantes minerales y químicos intensivos que hoy afectan suelos y acuíferos cuando se usan en exceso.`,
+        descEn: `Formulating the law of the minimum in plant nutrition, he sparked chemical fertilizer use that today strains soils and aquifers when overapplied.`
+      },
+      {
+        year: `2012`,
+        titleEs: `Informe IPCC`,
+        titleEn: `IPCC Report`,
+        tagEs: `Evidencia climática global`,
+        tagEn: `Global climate evidence`,
+        descEs: `El Grupo Intergubernamental de Expertos sobre el Cambio Climático documentó el vínculo entre gases de efecto invernadero antropogénicos y el aumento de sequías, inundaciones y olas de calor extremas.`,
+        descEn: `The Intergovernmental Panel on Climate Change documented the link between human greenhouse gases and rising droughts, floods, and extreme heatwaves.`
+      },
+      {
+        year: `2014`,
+        titleEs: `Evaluación ONU (UNU-IAS)`,
+        titleEn: `UN Assessment (UNU-IAS)`,
+        tagEs: `Resiliencia socio-ecológica`,
+        tagEn: `Socio-ecological resilience`,
+        descEs: `Naciones Unidas advirtió que la urbanización acelerada y el uso intensivo de insumos sintéticos reducen la resiliencia de los paisajes productivos y amenazan más del 60% de los servicios ecosistémicos.`,
+        descEn: `The United Nations warned that rapid urbanization and synthetic inputs erode productive landscape resilience and threaten over 60% of ecosystem services.`
+      },
+      {
+        year: `2030`,
+        titleEs: `Permafrost siberiano`,
+        titleEn: `Siberian Permafrost`,
+        tagEs: `Punto de inflexión`,
+        tagEn: `Tipping point risk`,
+        descEs: `Los análisis científicos citados en Mundo Siglo XXI alertan que, sin recortes drásticos en combustibles fósiles, hacia 2030 podrían desestabilizarse irreversiblemente las reservas de metano del permafrost siberiano.`,
+        descEn: `Studies warn that without sharp fossil-fuel cuts, methane reserves trapped in Siberian permafrost risk irreversible destabilization by 2030.`
+      },
+      {
+        year: `2100`,
+        titleEs: `Arrecifes de coral`,
+        titleEn: `Coral Reefs`,
+        tagEs: `Límite marino fin de siglo`,
+        tagEn: `End-of-century marine limit`,
+        descEs: `Las proyecciones climáticas advierten que el calentamiento y la acidificación oceánica por exceso de CO₂ ponen en riesgo crítico la supervivencia de los arrecifes de coral hacia el año 2100.`,
+        descEn: `Climate projections warn that ocean warming and acidification from excess CO₂ threaten the survival of coral reefs by 2100.`
+      }
+    ];
+
+    async function saveAppState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (err) {
+          // Modo local sin host
+        }
+      }
+    }
+
+    async function loadAppState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            if (saved.lang === 'es' || saved.lang === 'en') appState.lang = saved.lang;
+            if (typeof saved.highScoreBattle === 'number') appState.highScoreBattle = saved.highScoreBattle;
+            if (typeof saved.highScoreFlight === 'number') appState.highScoreFlight = saved.highScoreFlight;
+            if (Array.isArray(saved.pledges)) appState.pledges = saved.pledges;
+            if (typeof saved.stepLen === 'number') appState.stepLen = saved.stepLen;
+            if (typeof saved.binDist === 'number') appState.binDist = saved.binDist;
+            if (typeof saved.cadence === 'number') appState.cadence = saved.cadence;
+          }
+        } catch (err) {
+          // Continuar con valores por defecto
+        }
+      }
+    }
+
+    // =========================================================================
+    // IDIOMA (ES / EN)
+    // =========================================================================
+    function setLanguage(lang) {
+      currentLang = lang === 'en' ? 'en' : 'es';
+      appState.lang = currentLang;
+      document.documentElement.lang = currentLang;
+
+      const btnEs = document.getElementById('btn-lang-es');
+      const btnEn = document.getElementById('btn-lang-en');
+      if (btnEs) btnEs.classList.toggle('is-active', currentLang === 'es');
+      if (btnEn) btnEn.classList.toggle('is-active', currentLang === 'en');
+
+      const nodes = document.querySelectorAll('[data-es][data-en]');
+      nodes.forEach((el) => {
+        const text = el.getAttribute('data-' + currentLang);
+        if (text !== null) {
+          if (el.tagName === 'OPTION') {
+            el.textContent = text;
+          } else if (text.includes('<em>')) {
+            el.innerHTML = text;
+          } else {
+            el.textContent = text;
+          }
+        }
+      });
+
+      renderTimeline();
+      setBioMode(bioMode);
+      updateMruCalculation(false);
+      updateMathChart();
+      updateGameHud();
+      updatePledgeProgress();
+      updateFinanceCalc(document.getElementById('input-months-proj') ? document.getElementById('input-months-proj').value : 5);
+      saveAppState();
+    }
+
+    // =========================================================================
+    // MURO DE MEMES — COPIAR FRASE
+    // =========================================================================
+    function copyMemeText(btn, idx) {
+      const phrase = memePhrases[idx] || '';
+      const span = btn.querySelector('span');
+      const setCopiedUI = () => {
+        btn.classList.add('is-copied');
+        if (span) span.textContent = currentLang === 'es' ? '¡Copiado!' : 'Copied!';
+        setTimeout(() => {
+          btn.classList.remove('is-copied');
+          if (span) span.textContent = currentLang === 'es' ? 'Copiar frase' : 'Copy quote';
+        }, 1600);
+      };
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(phrase).then(setCopiedUI).catch(() => {
+          fallbackCopy(phrase);
+          setCopiedUI();
+        });
+      } else {
+        fallbackCopy(phrase);
+        setCopiedUI();
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+      } catch (e) {
+        // Silencioso si el navegador bloquea execCommand
+      }
+      document.body.removeChild(ta);
+    }
+
+    // =========================================================================
+    // MATEMÁTICAS — GRÁFICOS INTERACTIVOS (CHART.JS)
+    // =========================================================================
+    function initMathChart() {
+      const canvas = document.getElementById('math-chart');
+      if (!canvas || typeof Chart === 'undefined') return;
+      const ctx = canvas.getContext('2d');
+      mathChartInstance = new Chart(ctx, {
+        type: 'doughnut',
+        data: {
+          labels: ['Botellas (40%)', 'Papeles (30%)', 'Restos comunes (30%)'],
+          datasets: [{
+            data: [40, 30, 30],
+            backgroundColor: ['#376B4E', '#4D8FB3', '#D47A92'],
+            borderColor: '#FFFDF8',
+            borderWidth: 3,
+            hoverOffset: 8
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              position: 'bottom',
+              labels: {
+                font: { family: 'Nunito Sans', size: 13, weight: '600' },
+                color: '#28302A'
+              }
+            }
+          }
+        }
+      });
+    }
+
+    function switchMathChart(mode) {
+      mathChartMode = mode;
+      const btnComp = document.getElementById('btn-chart-comp');
+      const btnDays = document.getElementById('btn-chart-days');
+      if (btnComp) btnComp.classList.toggle('is-active', mode === 'composition');
+      if (btnDays) btnDays.classList.toggle('is-active', mode === 'days');
+      updateMathChart();
+    }
+
+    function updateMathChart() {
+      if (!mathChartInstance) return;
+      if (mathChartMode === 'composition') {
+        mathChartInstance.config.type = 'doughnut';
+        mathChartInstance.data = {
+          labels: currentLang === 'es'
+            ? ['Botellas (40%)', 'Papeles (30%)', 'Restos comunes (30%)']
+            : ['Bottles (40%)', 'Paper (30%)', 'Common waste (30%)'],
+          datasets: [{
+            data: [40, 30, 30],
+            backgroundColor: ['#376B4E', '#4D8FB3', '#D47A92'],
+            borderColor: '#FFFDF8',
+            borderWidth: 3,
+            hoverOffset: 8
+          }]
+        };
+        mathChartInstance.options.scales = {};
+      } else {
+        mathChartInstance.config.type = 'bar';
+        mathChartInstance.data = {
+          labels: currentLang === 'es'
+            ? ['Día 1', 'Día 2', 'Día 3', 'Promedio']
+            : ['Day 1', 'Day 2', 'Day 3', 'Average'],
+          datasets: [{
+            label: currentLang === 'es' ? 'Masa recolectada (kg)' : 'Collected mass (kg)',
+            data: [5.310, 5.000, 5.465, 5.258],
+            backgroundColor: ['#376B4E', '#4D8FB3', '#D47A92', '#C7922E'],
+            borderRadius: 8
+          }]
+        };
+        mathChartInstance.options.scales = {
+          y: {
+            beginAtZero: true,
+            max: 6.5,
+            ticks: { color: '#4B564D', font: { family: 'Geist Mono' } },
+            grid: { color: '#CFC8B8' }
+          },
+          x: {
+            ticks: { color: '#28302A', font: { family: 'Nunito Sans', weight: '600' } },
+            grid: { display: false }
+          }
+        };
+      }
+      mathChartInstance.update();
+    }
+
+    function highlightMathCategory(index) {
+      const notesEs = [
+        `Botellas plásticas (40%): 0.40 × 15.775 kg = 6.310 kg. Mayor volumen en cancha azul y bares.`,
+        `Papeles y cartón (30%): 0.30 × 15.775 kg = 4.7325 kg (≈ 4.733 kg). Totalmente reciclables si se mantienen secos.`,
+        `Restos comunes (30%): 0.30 × 15.775 kg = 4.7325 kg (≈ 4.733 kg). Envoltorios laminados y residuos no recuperables.`
+      ];
+      const notesEn = [
+        `Plastic bottles (40%): 0.40 × 15.775 kg = 6.310 kg. Highest volume around the blue court.`,
+        `Paper & cardboard (30%): 0.30 × 15.775 kg = 4.7325 kg (≈ 4.733 kg). Fully recyclable when kept dry.`,
+        `Common waste (30%): 0.30 × 15.775 kg = 4.7325 kg (≈ 4.733 kg). Foil wrappers and non-recoverable items.`
+      ];
+      const noteEl = document.getElementById('math-category-note');
+      if (noteEl) {
+        noteEl.textContent = currentLang === 'es' ? notesEs[index] : notesEn[index];
+      }
+      if (mathChartMode !== 'composition') {
+        switchMathChart('composition');
+      }
+    }
+
+    // =========================================================================
+    // FÍSICA (MRU) — SINCRONIZACIÓN DUAL Y CÁLCULOS
+    // =========================================================================
+    function syncStepFromSlider(val) {
+      const num = document.getElementById('input-step-len');
+      if (num) num.value = val;
+      updateMruCalculation(true);
+    }
+
+    function syncStepFromNumber(val) {
+      const slider = document.getElementById('slider-step-len');
+      if (slider) slider.value = val;
+      updateMruCalculation(true);
+    }
+
+    function syncDistFromSlider(val) {
+      const num = document.getElementById('input-bin-dist');
+      if (num) num.value = val;
+      updateMruCalculation(true);
+    }
+
+    function syncDistFromNumber(val) {
+      const slider = document.getElementById('slider-bin-dist');
+      if (slider) slider.value = val;
+      updateMruCalculation(true);
+    }
+
+    function initMruChart() {
+      const canvas = document.getElementById('mru-chart');
+      if (!canvas || typeof Chart === 'undefined') return;
+      const ctx = canvas.getContext('2d');
+      mruChartInstance = new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels: ['0 s', '2 s', '4 s', '6 s', '8 s', '10.7 s'],
+          datasets: [{
+            label: 'd (m)',
+            data: [0, 2.34, 4.68, 7.02, 9.36, 12.5],
+            borderColor: '#376B4E',
+            backgroundColor: 'rgb(55 107 78 / 0.14)',
+            fill: true,
+            borderWidth: 3,
+            pointRadius: 4,
+            tension: 0
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            y: {
+              beginAtZero: true,
+              max: 16,
+              ticks: { color: '#4B564D', font: { family: 'Geist Mono', size: 11 } },
+              grid: { color: '#CFC8B8' }
+            },
+            x: {
+              ticks: { color: '#4B564D', font: { family: 'Geist Mono', size: 11 } },
+              grid: { display: false }
+            }
+          }
+        }
+      });
+    }
+
+    function updateMruCalculation(persist = true) {
+      const stepInput = document.getElementById('input-step-len');
+      const distInput = document.getElementById('input-bin-dist');
+      const cadenceSelect = document.getElementById('select-cadence');
+      if (!stepInput || !distInput || !cadenceSelect) return;
+
+      let step = parseFloat(stepInput.value);
+      let dist = parseFloat(distInput.value);
+      const cadence = parseFloat(cadenceSelect.value) || 1.8;
+
+      if (isNaN(step) || step < 0.35) step = 0.65;
+      if (step > 1.2) step = 1.0;
+      if (isNaN(dist) || dist < 10) dist = 10;
+      if (dist > 15) dist = 15;
+
+      const speed = step * cadence;
+      const time = dist / speed;
+      const stepsCount = Math.round(dist / step);
+
+      const outDist = document.getElementById('mru-out-dist');
+      const outSpeed = document.getElementById('mru-out-speed');
+      const outTime = document.getElementById('mru-out-time');
+      const outSteps = document.getElementById('mru-out-steps');
+      const formulaText = document.getElementById('mru-formula-text');
+
+      if (outDist) outDist.textContent = dist.toFixed(2) + ' m';
+      if (outSpeed) outSpeed.textContent = speed.toFixed(2) + ' m/s';
+      if (outTime) outTime.textContent = time.toFixed(2) + ' s';
+      if (outSteps) outSteps.textContent = stepsCount + (currentLang === 'es' ? ' pasos' : ' steps');
+      if (formulaText) {
+        formulaText.textContent = (currentLang === 'es' ? 'Ecuación MRU: ' : 'ULM Equation: ') +
+          'd = v · t → ' + dist.toFixed(2) + ' m = ' + speed.toFixed(2) + ' m/s × ' + time.toFixed(2) + ' s';
+      }
+
+      // Actualizar SVG del tramo (0 m en x=30, 15 m en x=540)
+      const xPos = 30 + (dist / 15) * (540 - 30);
+      const vecLine = document.getElementById('mru-vector-line');
+      const binMarker = document.getElementById('mru-bin-marker');
+      if (vecLine) vecLine.setAttribute('x2', xPos.toFixed(1));
+      if (binMarker) binMarker.setAttribute('transform', 'translate(' + xPos.toFixed(1) + ', 24)');
+
+      // Actualizar gráfica d-t
+      if (mruChartInstance) {
+        const pts = 5;
+        const labels = [];
+        const vals = [];
+        for (let i = 0; i <= pts; i++) {
+          const ti = (time * i) / pts;
+          labels.push(ti.toFixed(1) + 's');
+          vals.push(Number((speed * ti).toFixed(2)));
+        }
+        mruChartInstance.data.labels = labels;
+        mruChartInstance.data.datasets[0].data = vals;
+        mruChartInstance.update();
+      }
+
+      if (persist) {
+        appState.stepLen = step;
+        appState.binDist = dist;
+        appState.cadence = cadence;
+        saveAppState();
+      }
+    }
+
+    // =========================================================================
+    // HISTORIA — LÍNEA DE TIEMPO INTERACTIVA
+    // =========================================================================
+    function renderTimeline() {
+      const list = document.getElementById('timeline-list');
+      const detail = document.getElementById('timeline-detail');
+      if (!list || !detail) return;
+
+      list.innerHTML = '';
+      timelineData.forEach((item, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'timeline-btn' + (idx === activeTimelineIdx ? ' is-active' : '');
+        btn.onclick = () => selectTimelineItem(idx);
+        const title = currentLang === 'es' ? item.titleEs : item.titleEn;
+        btn.innerHTML = '<span><strong>' + title + '</strong></span><span class="timeline-year">' + item.year + '</span>';
+        list.appendChild(btn);
+      });
+
+      const current = timelineData[activeTimelineIdx] || timelineData[0];
+      const tag = currentLang === 'es' ? current.tagEs : current.tagEn;
+      const title = currentLang === 'es' ? current.titleEs : current.titleEn;
+      const desc = currentLang === 'es' ? current.descEs : current.descEn;
+
+      detail.innerHTML =
+        '<div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px;">' +
+          '<span class="eco-sticker is-mustard">' + current.year + '</span>' +
+          '<span class="eco-sticker is-sage">' + tag + '</span>' +
+        '</div>' +
+        '<h4 style="margin:0; font-family:var(--font-headline); font-size:1.5rem;">' + title + '</h4>' +
+        '<p style="margin:0; color:var(--on-surface-variant);">' + desc + '</p>' +
+        '<div style="display:flex; gap:8px; margin-top:8px;">' +
+          '<button type="button" class="btn btn-secondary" onclick="stepTimeline(-1)">' + (currentLang === 'es' ? '← Anterior' : '← Previous') + '</button>' +
+          '<button type="button" class="btn btn-primary" onclick="stepTimeline(1)">' + (currentLang === 'es' ? 'Siguiente →' : 'Next →') + '</button>' +
+        '</div>';
+    }
+
+    function selectTimelineItem(idx) {
+      activeTimelineIdx = idx;
+      renderTimeline();
+    }
+
+    function stepTimeline(delta) {
+      activeTimelineIdx = (activeTimelineIdx + delta + timelineData.length) % timelineData.length;
+      renderTimeline();
+    }
+
+    // =========================================================================
+    // BIOLOGÍA, EDUCACIÓN FÍSICA, EMPRENDIMIENTO, CIUDADANÍA, INGLÉS
+    // =========================================================================
+    function setBioMode(mode) {
+      bioMode = mode;
+      const btnNat = document.getElementById('btn-bio-natural');
+      const btnAlt = document.getElementById('btn-bio-altered');
+      if (btnNat) btnNat.classList.toggle('is-active', mode === 'natural');
+      if (btnAlt) btnAlt.classList.toggle('is-active', mode === 'altered');
+
+      const panel = document.getElementById('bio-text-panel');
+      const atmText = document.getElementById('bio-svg-atm');
+      const sinkText = document.getElementById('bio-svg-sink');
+      const sinkText2 = document.getElementById('bio-svg-sink2');
+      if (!panel) return;
+
+      if (mode === 'natural') {
+        panel.innerHTML = currentLang === 'es'
+          ? `<p style="margin-top:0;"><strong>Ciclo de nutrientes (Kooijman, 2010):</strong> Los ecosistemas reciclan materia entre componentes bióticos y abióticos gracias a la energía solar y a los descomponedores, devolviendo nutrientes esenciales al suelo.</p><p style="margin-bottom:0;"><strong>Ciclo del carbono:</strong> En equilibrio, la fotosíntesis, el ión bicarbonato marino (HCO₃⁻) y los depósitos geológicos mantienen estable la temperatura terrestre.</p>`
+          : `<p style="margin-top:0;"><strong>Nutrient cycling (Kooijman, 2010):</strong> Ecosystems recycle matter between biotic and abiotic components driven by solar energy and decomposers, restoring vital soil nutrients.</p><p style="margin-bottom:0;"><strong>Carbon cycle:</strong> In balance, photosynthesis, marine bicarbonate (HCO₃⁻), and geological sinks keep Earth's climate stable.</p>`;
+        if (atmText) atmText.textContent = currentLang === 'es' ? 'Atmósfera: CO₂ en equilibrio' : 'Atmosphere: Balanced CO₂';
+        if (sinkText) sinkText.textContent = currentLang === 'es' ? 'Descomposición orgánica' : 'Organic decomposition';
+        if (sinkText2) sinkText2.textContent = currentLang === 'es' ? 'y sumideros naturales' : '& natural sinks';
+      } else {
+        panel.innerHTML = currentLang === 'es'
+          ? `<p style="margin-top:0;"><strong>Alteración por residuos y fósiles:</strong> La quema de combustibles fósiles y la deforestación liberan carbono antiguo hacia la troposfera, rompiendo el equilibrio natural y provocando calentamiento global.</p><p style="margin-bottom:0;"><strong>Impacto de plásticos y basura orgánica mezclada:</strong> Los lixiviados contaminan suelos y aguas subterráneas, mientras la fragmentación de hábitats eleva el riesgo de zoonosis (75% de nuevas enfermedades).</p>`
+          : `<p style="margin-top:0;"><strong>Disruption by waste & fossil fuels:</strong> Burning fossil fuels and deforestation release stored carbon into the troposphere, breaking balance and driving global warming.</p><p style="margin-bottom:0;"><strong>Mixed waste impact:</strong> Leachate pollutes soil and groundwater, while habitat fragmentation drives 75% of emerging zoonotic diseases.</p>`;
+        if (atmText) atmText.textContent = currentLang === 'es' ? 'Exceso de CO₂ y metano' : 'Excess CO₂ & methane';
+        if (sinkText) sinkText.textContent = currentLang === 'es' ? 'Lixiviados + plásticos' : 'Leachate + plastics';
+        if (sinkText2) sinkText2.textContent = currentLang === 'es' ? 'saturando el suelo' : 'saturating the soil';
+      }
+    }
+
+    function addPePoints(pts) {
+      peScore += pts;
+      const el = document.getElementById('pe-score-label');
+      if (el) {
+        el.textContent = (currentLang === 'es' ? 'Marcador aula: ' : 'Class score: ') + peScore + ' pts';
+      }
+    }
+
+    function updateFinanceCalc(monthsVal) {
+      const m = parseInt(monthsVal, 10) || 5;
+      const kgPerMonth = (15.775 / 3) * 12; // ~63.1 kg mensuales aprox (3 días/semana = 12 días/mes)
+      const totalKg = m * kgPerMonth;
+      const petKg = totalKg * 0.40;
+      const paperKg = totalKg * 0.30;
+      const el = document.getElementById('finance-summary');
+      if (!el) return;
+      if (currentLang === 'es') {
+        el.textContent = `En ${m} ${m === 1 ? 'mes' : 'meses'} (base 15.775 kg cada 3 días): ~${totalKg.toFixed(1)} kg recuperados (${petKg.toFixed(1)} kg PET + ${paperKg.toFixed(1)} kg papel), financiando señalética y recipientes compostables.`;
+      } else {
+        el.textContent = `Over ${m} ${m === 1 ? 'month' : 'months'} (based on 15.775 kg per 3 days): ~${totalKg.toFixed(1)} kg recovered (${petKg.toFixed(1)} kg PET + ${paperKg.toFixed(1)} kg paper), funding signage and compostable bins.`;
+      }
+    }
+
+    function togglePledge(id) {
+      const cb = document.getElementById(id);
+      if (!cb) return;
+      if (cb.checked) {
+        if (!appState.pledges.includes(id)) appState.pledges.push(id);
+      } else {
+        appState.pledges = appState.pledges.filter((p) => p !== id);
+      }
+      updatePledgeProgress();
+      saveAppState();
+    }
+
+    function updatePledgeProgress() {
+      ['pledge-1', 'pledge-2', 'pledge-3', 'pledge-4'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.checked = appState.pledges.includes(id);
+      });
+      const label = document.getElementById('pledge-progress');
+      if (label) {
+        label.textContent = (currentLang === 'es' ? 'Compromisos activos: ' : 'Active pledges: ') + appState.pledges.length + ' / 4';
+      }
+    }
+
+    function speakEnglishMessage() {
+      const status = document.getElementById('tts-status');
+      const text = `Our message is simple. We want a clean school. We want to protect our birds and our planet. We can do it with the three R's: Reduce, Reuse, Recycle. A world without crumbs is better. Thank you!`;
+      if ('speechSynthesis' in window && typeof SpeechSynthesisUtterance !== 'undefined') {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = 'en-US';
+        utter.rate = 0.95;
+        window.speechSynthesis.speak(utter);
+        if (status) status.textContent = currentLang === 'es' ? 'Reproduciendo pronunciación en inglés…' : 'Playing English audio…';
+      } else {
+        if (status) status.textContent = currentLang === 'es' ? 'Lectura lista: practica el texto en voz alta con tu grupo.' : 'Speech synthesis unavailable in this preview; read aloud with your team.';
+      }
+    }
+
+    function scrollToTop() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // =========================================================================
+    // MOTOR DE MINIJUEGOS EN CANVAS (BATALLA DE PALOMAS + VUELO ECO-PALOMA)
+    // =========================================================================
+    let gameAnimId = null;
+    let gameRunning = false;
+    let lastTimestamp = 0;
+
+    // Estado Juego A: Batalla de Palomas
+    const battleState = {
+      score: 0,
+      level: 1,
+      lives: 3,
+      timeLeft: 60,
+      playerX: 300,
+      moveDir: 0,
+      leaves: [],
+      enemies: [],
+      crumbs: [],
+      spawnTimer: 0,
+      crumbTimer: 0,
+      statusMsg: ''
+    };
+
+    // Estado Juego B: Vuelo Eco-Paloma
+    const flightState = {
+      score: 0,
+      level: 1,
+      lives: 3,
+      speed: 220,
+      playerY: 250,
+      velY: 0,
+      jumpsLeft: 2,
+      obstacles: [],
+      collectibles: [],
+      spawnObsTimer: 0,
+      spawnColTimer: 0,
+      factIdx: 0,
+      statusMsg: ''
+    };
+
+    function selectGame(mode) {
+      currentGame = mode === 'flight' ? 'flight' : 'battle';
+      stopGameLoop();
+
+      const tabBattle = document.getElementById('tab-battle');
+      const tabFlight = document.getElementById('tab-flight');
+      if (tabBattle) {
+        tabBattle.classList.toggle('is-active', currentGame === 'battle');
+        tabBattle.setAttribute('aria-selected', currentGame === 'battle' ? 'true' : 'false');
+      }
+      if (tabFlight) {
+        tabFlight.classList.toggle('is-active', currentGame === 'flight');
+        tabFlight.setAttribute('aria-selected', currentGame === 'flight' ? 'true' : 'false');
+      }
+
+      const ctrlBattle = document.getElementById('controls-battle');
+      const ctrlFlight = document.getElementById('controls-flight');
+      const instr = document.getElementById('game-instructions');
+      if (ctrlBattle) ctrlBattle.style.display = currentGame === 'battle' ? 'flex' : 'none';
+      if (ctrlFlight) ctrlFlight.style.display = currentGame === 'flight' ? 'flex' : 'none';
+
+      if (instr) {
+        instr.textContent = currentGame === 'battle'
+          ? (currentLang === 'es' ? 'Usa flechas ← → o A/D para mover, Espacio para lanzar eco-hojas y atrapar migajas.' : 'Use ← → or A/D keys to move, Space to launch eco-leaves and catch crumbs.')
+          : (currentLang === 'es' ? 'Pulsa Espacio, ↑ o toca el cielo para saltar y hacer doble salto.' : 'Press Space, ↑ or tap the sky to jump and double jump.');
+      }
+
+      resetCurrentGame();
+    }
+
+    function stopGameLoop() {
+      gameRunning = false;
+      if (gameAnimId !== null) {
+        cancelAnimationFrame(gameAnimId);
+        gameAnimId = null;
+      }
+    }
+
+    function startCurrentGame() {
+      if (gameRunning) return;
+      if (currentGame === 'battle' && (battleState.lives <= 0 || battleState.timeLeft <= 0)) {
+        resetCurrentGame();
+      }
+      if (currentGame === 'flight' && flightState.lives <= 0) {
+        resetCurrentGame();
+      }
+      gameRunning = true;
+      lastTimestamp = performance.now();
+      gameAnimId = requestAnimationFrame(gameLoop);
+    }
+
+    function resetCurrentGame() {
+      stopGameLoop();
+      const canvas = document.getElementById('game-canvas');
+      const w = canvas ? canvas.width : 720;
+
+      if (currentGame === 'battle') {
+        battleState.score = 0;
+        battleState.level = 1;
+        battleState.lives = 3;
+        battleState.timeLeft = 60;
+        battleState.playerX = w / 2;
+        battleState.moveDir = 0;
+        battleState.leaves = [];
+        battleState.enemies = [];
+        battleState.crumbs = [];
+        battleState.spawnTimer = 0.6;
+        battleState.crumbTimer = 1.2;
+        battleState.statusMsg = currentLang === 'es' ? 'Pulsa Iniciar para defender el patio' : 'Press Start to defend the courtyard';
+      } else {
+        flightState.score = 0;
+        flightState.level = 1;
+        flightState.lives = 3;
+        flightState.speed = 230;
+        flightState.playerY = 260;
+        flightState.velY = 0;
+        flightState.jumpsLeft = 2;
+        flightState.obstacles = [];
+        flightState.collectibles = [];
+        flightState.spawnObsTimer = 1.1;
+        flightState.spawnColTimer = 0.7;
+        flightState.statusMsg = currentLang === 'es' ? 'Pulsa Iniciar y salta sobre botellas y fundas' : 'Press Start and jump over bottles and bags';
+      }
+
+      updateGameHud();
+      drawGameFrame();
+    }
+
+    function setMoveDir(dir) {
+      battleState.moveDir = dir;
+    }
+
+    function nudgePigeon(dx) {
+      const canvas = document.getElementById('game-canvas');
+      const w = canvas ? canvas.width : 720;
+      battleState.playerX = Math.max(34, Math.min(w - 34, battleState.playerX + dx));
+      if (!gameRunning) drawGameFrame();
+    }
+
+    function fireEcoLeaf() {
+      if (currentGame !== 'battle') return;
+      if (!gameRunning) startCurrentGame();
+      const canvas = document.getElementById('game-canvas');
+      const h = canvas ? canvas.height : 360;
+      if (battleState.leaves.length < 6) {
+        battleState.leaves.push({ x: battleState.playerX, y: h - 64 });
+      }
+    }
+
+    function triggerFlightJump() {
+      if (currentGame !== 'flight') return;
+      if (!gameRunning) startCurrentGame();
+      if (flightState.jumpsLeft > 0) {
+        flightState.velY = -430;
+        flightState.jumpsLeft -= 1;
+      }
+    }
+
+    function updateGameHud() {
+      const elScore = document.getElementById('hud-score');
+      const elLevel = document.getElementById('hud-level');
+      const elLives = document.getElementById('hud-lives');
+      const elTimer = document.getElementById('hud-timer');
+      const elRecord = document.getElementById('hud-record');
+
+      if (currentGame === 'battle') {
+        if (elScore) elScore.textContent = (currentLang === 'es' ? 'Puntos: ' : 'Score: ') + battleState.score;
+        if (elLevel) elLevel.textContent = (currentLang === 'es' ? 'Nivel: ' : 'Level: ') + battleState.level;
+        if (elLives) elLives.textContent = (currentLang === 'es' ? 'Vidas: ' : 'Lives: ') + battleState.lives;
+        if (elTimer) {
+          elTimer.style.display = 'inline-block';
+          elTimer.textContent = (currentLang === 'es' ? 'Tiempo: ' : 'Time: ') + Math.ceil(battleState.timeLeft) + 's';
+        }
+        if (elRecord) elRecord.textContent = (currentLang === 'es' ? 'Récord: ' : 'Best: ') + appState.highScoreBattle;
+      } else {
+        if (elScore) elScore.textContent = (currentLang === 'es' ? 'Puntos: ' : 'Score: ') + flightState.score;
+        if (elLevel) elLevel.textContent = (currentLang === 'es' ? 'Nivel: ' : 'Level: ') + flightState.level;
+        if (elLives) elLives.textContent = (currentLang === 'es' ? 'Vidas: ' : 'Lives: ') + flightState.lives;
+        if (elTimer) {
+          elTimer.style.display = 'inline-block';
+          elTimer.textContent = (currentLang === 'es' ? 'Velocidad: ' : 'Speed: ') + Math.round(flightState.speed) + ' px/s';
+        }
+        if (elRecord) elRecord.textContent = (currentLang === 'es' ? 'Récord: ' : 'Best: ') + appState.highScoreFlight;
+      }
+    }
+
+    function rotateEcoFact() {
+      flightState.factIdx = (flightState.factIdx + 1) % ecoFacts.length;
+      const factEl = document.getElementById('eco-fact-text');
+      if (factEl) {
+        factEl.textContent = ecoFacts[flightState.factIdx][currentLang];
+      }
+    }
+
+    function gameLoop(timestamp) {
+      if (!gameRunning) return;
+      const dt = Math.min(0.05, (timestamp - lastTimestamp) / 1000);
+      lastTimestamp = timestamp;
+
+      if (currentGame === 'battle') {
+        stepBattle(dt);
+      } else {
+        stepFlight(dt);
+      }
+
+      drawGameFrame();
+      if (gameRunning) {
+        gameAnimId = requestAnimationFrame(gameLoop);
+      }
+    }
+
+    function stepBattle(dt) {
+      const canvas = document.getElementById('game-canvas');
+      if (!canvas) return;
+      const w = canvas.width;
+      const h = canvas.height;
+
+      battleState.timeLeft = Math.max(0, battleState.timeLeft - dt);
+      battleState.playerX = Math.max(34, Math.min(w - 34, battleState.playerX + battleState.moveDir * 320 * dt));
+      battleState.level = 1 + Math.floor(battleState.score / 120);
+
+      // Mover eco-hojas
+      battleState.leaves.forEach((l) => { l.y -= 420 * dt; });
+      battleState.leaves = battleState.leaves.filter((l) => l.y > -20);
+
+      // Generar residuos enemigos
+      battleState.spawnTimer -= dt;
+      if (battleState.spawnTimer <= 0) {
+        const types = ['bottle', 'bag', 'foam'];
+        battleState.enemies.push({
+          x: 34 + Math.random() * (w - 68),
+          y: -24,
+          speed: 75 + battleState.level * 18 + Math.random() * 30,
+          type: types[Math.floor(Math.random() * types.length)]
+        });
+        battleState.spawnTimer = Math.max(0.45, 1.35 - battleState.level * 0.12);
+      }
+
+      // Generar migajas buenas para atrapar
+      battleState.crumbTimer -= dt;
+      if (battleState.crumbTimer <= 0) {
+        battleState.crumbs.push({
+          x: 34 + Math.random() * (w - 68),
+          y: -18,
+          speed: 105 + battleState.level * 12
+        });
+        battleState.crumbTimer = 1.6;
+      }
+
+      // Colisiones hojas vs residuos
+      for (let i = battleState.enemies.length - 1; i >= 0; i--) {
+        const e = battleState.enemies[i];
+        e.y += e.speed * dt;
+        let hit = false;
+        for (let j = battleState.leaves.length - 1; j >= 0; j--) {
+          const l = battleState.leaves[j];
+          if (Math.hypot(e.x - l.x, e.y - l.y) < 26) {
+            battleState.leaves.splice(j, 1);
+            battleState.enemies.splice(i, 1);
+            battleState.score += 15;
+            hit = true;
+            break;
+          }
+        }
+        if (hit) continue;
+
+        if (Math.hypot(e.x - battleState.playerX, e.y - (h - 46)) < 32 || e.y > h - 18) {
+          battleState.enemies.splice(i, 1);
+          battleState.lives -= 1;
+        }
+      }
+
+      // Atrapar migajas buenas
+      for (let k = battleState.crumbs.length - 1; k >= 0; k--) {
+        const c = battleState.crumbs[k];
+        c.y += c.speed * dt;
+        if (Math.hypot(c.x - battleState.playerX, c.y - (h - 46)) < 34) {
+          battleState.crumbs.splice(k, 1);
+          battleState.score += 10;
+        } else if (c.y > h) {
+          battleState.crumbs.splice(k, 1);
+        }
+      }
+
+      if (battleState.score > appState.highScoreBattle) {
+        appState.highScoreBattle = battleState.score;
+        saveAppState();
+      }
+
+      if (battleState.lives <= 0 || battleState.timeLeft <= 0) {
+        stopGameLoop();
+        battleState.statusMsg = currentLang === 'es'
+          ? '¡Fin de ronda! Puntuación final: ' + battleState.score + ' pts'
+          : 'Round over! Final score: ' + battleState.score + ' pts';
+        rotateEcoFact();
+      }
+      updateGameHud();
+    }
+
+    function stepFlight(dt) {
+      const canvas = document.getElementById('game-canvas');
+      if (!canvas) return;
+      const w = canvas.width;
+      const groundY = canvas.height - 46;
+
+      flightState.level = 1 + Math.floor(flightState.score / 150);
+      flightState.speed = 230 + (flightState.level - 1) * 35;
+
+      // Gravedad y salto
+      flightState.velY += 1050 * dt;
+      flightState.playerY += flightState.velY * dt;
+      if (flightState.playerY >= groundY - 22) {
+        flightState.playerY = groundY - 22;
+        flightState.velY = 0;
+        flightState.jumpsLeft = 2;
+      }
+
+      // Obstáculos: botellas y fundas
+      flightState.spawnObsTimer -= dt;
+      if (flightState.spawnObsTimer <= 0) {
+        const kind = Math.random() > 0.5 ? 'bottle' : 'bag';
+        flightState.obstacles.push({
+          x: w + 30,
+          y: groundY - (kind === 'bottle' ? 22 : 18),
+          kind
+        });
+        flightState.spawnObsTimer = Math.max(0.85, 1.8 - flightState.level * 0.12) + Math.random() * 0.5;
+      }
+
+      // Coleccionables: migajas (+10) y reciclaje (+25)
+      flightState.spawnColTimer -= dt;
+      if (flightState.spawnColTimer <= 0) {
+        const isRecycle = Math.random() > 0.62;
+        flightState.collectibles.push({
+          x: w + 25,
+          y: groundY - (55 + Math.random() * 130),
+          pts: isRecycle ? 25 : 10,
+          kind: isRecycle ? 'recycle' : 'crumb'
+        });
+        flightState.spawnColTimer = 0.8 + Math.random() * 0.6;
+      }
+
+      const playerX = 96;
+      for (let i = flightState.obstacles.length - 1; i >= 0; i--) {
+        const o = flightState.obstacles[i];
+        o.x -= flightState.speed * dt;
+        if (Math.hypot(o.x - playerX, o.y - flightState.playerY) < 28) {
+          flightState.obstacles.splice(i, 1);
+          flightState.lives -= 1;
+          rotateEcoFact();
+        } else if (o.x < -40) {
+          flightState.obstacles.splice(i, 1);
+        }
+      }
+
+      for (let j = flightState.collectibles.length - 1; j >= 0; j--) {
+        const c = flightState.collectibles[j];
+        c.x -= flightState.speed * dt;
+        if (Math.hypot(c.x - playerX, c.y - flightState.playerY) < 30) {
+          flightState.score += c.pts;
+          flightState.collectibles.splice(j, 1);
+          if (flightState.score % 50 === 0) rotateEcoFact();
+        } else if (c.x < -30) {
+          flightState.collectibles.splice(j, 1);
+        }
+      }
+
+      if (flightState.score > appState.highScoreFlight) {
+        appState.highScoreFlight = flightState.score;
+        saveAppState();
+      }
+
+      if (flightState.lives <= 0) {
+        stopGameLoop();
+        flightState.statusMsg = currentLang === 'es'
+          ? '¡Vuelo completado! Puntuación: ' + flightState.score + ' pts'
+          : 'Flight complete! Score: ' + flightState.score + ' pts';
+      }
+      updateGameHud();
+    }
+
+    function drawMiniPigeon(ctx, x, y, scale) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.scale(scale, scale);
+      // Cuerpo
+      ctx.fillStyle = '#FFFDF8';
+      ctx.strokeStyle = '#28302A';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.ellipse(0, 4, 18, 14, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      // Cabeza
+      ctx.beginPath();
+      ctx.arc(10, -10, 11, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      // Pañuelo verde
+      ctx.fillStyle = '#376B4E';
+      ctx.beginPath();
+      ctx.ellipse(6, -1, 11, 4.5, 0.2, 0, Math.PI * 2);
+      ctx.fill();
+      // Ojo y pico
+      ctx.fillStyle = '#28302A';
+      ctx.beginPath();
+      ctx.arc(14, -12, 2.2, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#C7922E';
+      ctx.beginPath();
+      ctx.moveTo(20, -11);
+      ctx.lineTo(28, -8);
+      ctx.lineTo(20, -5);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function drawGameFrame() {
+      const canvas = document.getElementById('game-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const w = canvas.width;
+      const h = canvas.height;
+
+      // Fondo cielo pastel
+      const grad = ctx.createLinearGradient(0, 0, 0, h);
+      grad.addColorStop(0, '#DFF0FA');
+      grad.addColorStop(0.75, '#FAF7F0');
+      grad.addColorStop(1, '#E2F1E6');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, w, h);
+
+      // Suelo
+      ctx.fillStyle = '#BBDAC4';
+      ctx.fillRect(0, h - 46, w, 46);
+
+      if (currentGame === 'battle') {
+        drawMiniPigeon(ctx, battleState.playerX, h - 46, 1.05);
+
+        // Eco-hojas lanzadas
+        battleState.leaves.forEach((l) => {
+          ctx.fillStyle = '#376B4E';
+          ctx.beginPath();
+          ctx.ellipse(l.x, l.y, 7, 12, 0.3, 0, Math.PI * 2);
+          ctx.fill();
+        });
+
+        // Migajas buenas (doradas)
+        battleState.crumbs.forEach((c) => {
+          ctx.fillStyle = '#C7922E';
+          ctx.beginPath();
+          ctx.arc(c.x, c.y, 9, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = '#FFFDF8';
+          ctx.font = 'bold 10px Geist Mono, monospace';
+          ctx.textAlign = 'center';
+          ctx.fillText('+10', c.x, c.y + 3);
+        });
+
+        // Residuos enemigos
+        battleState.enemies.forEach((e) => {
+          ctx.save();
+          ctx.translate(e.x, e.y);
+          if (e.type === 'bottle') {
+            ctx.fillStyle = '#4D8FB3';
+            ctx.fillRect(-8, -14, 16, 26);
+            ctx.fillStyle = '#B33432';
+            ctx.fillRect(-4, -18, 8, 5);
+          } else if (e.type === 'bag') {
+            ctx.fillStyle = '#F2A9BC';
+            ctx.beginPath();
+            ctx.roundRect(-12, -10, 24, 22, 5);
+            ctx.fill();
+          } else {
+            ctx.fillStyle = '#DFD5C3';
+            ctx.strokeStyle = '#7B2841';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.arc(0, 0, 12, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+          }
+          ctx.restore();
+        });
+
+        if (!gameRunning && battleState.statusMsg) {
+          drawStatusBanner(ctx, w, h, battleState.statusMsg);
+        }
+      } else {
+        drawMiniPigeon(ctx, 96, flightState.playerY, 1.0);
+
+        // Obstáculos
+        flightState.obstacles.forEach((o) => {
+          ctx.save();
+          ctx.translate(o.x, o.y);
+          if (o.kind === 'bottle') {
+            ctx.fillStyle = '#4D8FB3';
+            ctx.fillRect(-9, -20, 18, 34);
+            ctx.fillStyle = '#B33432';
+            ctx.fillRect(-4, -25, 8, 5);
+          } else {
+            ctx.fillStyle = '#D47A92';
+            ctx.beginPath();
+            ctx.roundRect(-14, -14, 28, 26, 6);
+            ctx.fill();
+          }
+          ctx.restore();
+        });
+
+        // Coleccionables
+        flightState.collectibles.forEach((c) => {
+          ctx.save();
+          ctx.translate(c.x, c.y);
+          ctx.fillStyle = c.kind === 'recycle' ? '#376B4E' : '#C7922E';
+          ctx.beginPath();
+          ctx.arc(0, 0, 13, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = '#FFFFFF';
+          ctx.font = 'bold 10px Geist Mono, monospace';
+          ctx.textAlign = 'center';
+          ctx.fillText('+' + c.pts, 0, 4);
+          ctx.restore();
+        });
+
+        if (!gameRunning && flightState.statusMsg) {
+          drawStatusBanner(ctx, w, h, flightState.statusMsg);
+        }
+      }
+    }
+
+    function drawStatusBanner(ctx, w, h, text) {
+      ctx.fillStyle = 'rgb(255 253 248 / 0.9)';
+      ctx.beginPath();
+      ctx.roundRect(w / 2 - 210, h / 2 - 28, 420, 56, 14);
+      ctx.fill();
+      ctx.strokeStyle = '#376B4E';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+      ctx.fillStyle = '#28302A';
+      ctx.font = 'bold 14px Nunito Sans, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(text, w / 2, h / 2 + 5);
+    }
+
+    function resizeGameCanvas() {
+      const canvas = document.getElementById('game-canvas');
+      if (!canvas) return;
+      canvas.width = canvas.offsetWidth || 720;
+      canvas.height = canvas.offsetHeight || 360;
+      if (battleState.playerX > canvas.width - 34) {
+        battleState.playerX = canvas.width / 2;
+      }
+      drawGameFrame();
+    }
+
+    // =========================================================================
+    // INICIALIZACIÓN
+    // =========================================================================
+    document.addEventListener('DOMContentLoaded', async () => {
+      await loadAppState();
+
+      // Restaurar valores guardados en inputs
+      const stepInput = document.getElementById('input-step-len');
+      const stepSlider = document.getElementById('slider-step-len');
+      const distInput = document.getElementById('input-bin-dist');
+      const distSlider = document.getElementById('slider-bin-dist');
+      const cadSelect = document.getElementById('select-cadence');
+      if (stepInput) stepInput.value = appState.stepLen;
+      if (stepSlider) stepSlider.value = appState.stepLen;
+      if (distInput) distInput.value = appState.binDist;
+      if (distSlider) distSlider.value = appState.binDist;
+      if (cadSelect) cadSelect.value = String(appState.cadence);
+
+      // Inicializar gráficos, línea de tiempo y canvas
+      initMathChart();
+      initMruChart();
+      resizeGameCanvas();
+      renderTimeline();
+      updatePledgeProgress();
+      setLanguage(appState.lang);
+      resetCurrentGame();
+
+      // Eventos de teclado y táctiles para minijuegos
+      window.addEventListener('resize', resizeGameCanvas);
+      window.addEventListener('keydown', (e) => {
+        const tag = document.activeElement ? document.activeElement.tagName : '';
+        if (tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA') return;
+
+        if (currentGame === 'battle') {
+          if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') {
+            e.preventDefault();
+            battleState.moveDir = -1;
+          } else if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') {
+            e.preventDefault();
+            battleState.moveDir = 1;
+          } else if (e.code === 'Space') {
+            e.preventDefault();
+            fireEcoLeaf();
+          }
+        } else if (currentGame === 'flight') {
+          if (e.code === 'Space' || e.key === 'ArrowUp' || e.key === 'w' || e.key === 'W') {
+            e.preventDefault();
+            triggerFlightJump();
+          }
+        }
+      });
+
+      window.addEventListener('keyup', (e) => {
+        if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A' ||
+            e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') {
+          battleState.moveDir = 0;
+        }
+      });
+
+      const canvas = document.getElementById('game-canvas');
+      if (canvas) {
+        canvas.addEventListener('pointerdown', (e) => {
+          if (currentGame === 'flight') {
+            triggerFlightJump();
+          } else {
+            const rect = canvas.getBoundingClientRect();
+            const relX = ((e.clientX - rect.left) / rect.width) * canvas.width;
+            battleState.playerX = Math.max(34, Math.min(canvas.width - 34, relX));
+            fireEcoLeaf();
+          }
+        });
+      }
+
+      // Observer para revelación suave al hacer scroll
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.08 });
+        document.querySelectorAll('.reveal-on-scroll').forEach((el) => observer.observe(el));
+      } else {
+        document.querySelectorAll('.reveal-on-scroll').forEach((el) => el.classList.add('is-visible'));
+      }
+
+      if (typeof lucide !== 'undefined' && lucide.createIcons) {
+        lucide.createIcons();
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    });
+  </script>
+</body>
+</html>
